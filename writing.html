@@ -399,24 +399,207 @@
       .cta-strip__divider { display: none; }
       .hire-section__cta { flex-direction: column; align-items: flex-start; }
     }
+
+    /* ===== SHARED NAV, MOBILE MENU AND FOOTER (same as homepage and Services) ===== */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 4rem;
+      background: rgba(245,240,232,0.96); backdrop-filter: blur(12px);
+      box-shadow: 0 1px 20px rgba(26,26,24,0.08); border-bottom: none;
+    }
+    .nav__logo { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 400; color: var(--charcoal); letter-spacing: 0.08em; }
+    .nav__links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+    .nav__links a { font-size: 0.75rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--charcoal); transition: color var(--transition); border: none; padding: 0; }
+    .nav__links a:hover { color: var(--ocean-light) !important; }
+    .nav__links a.active-link { color: var(--ocean); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+    .nav__links a.nav__cta { background: var(--ocean); color: #fff !important; padding: 0.55rem 1.3rem; }
+    .nav__links a.nav__cta:hover { background: var(--ocean-light); color: #fff !important; }
+    .nav__burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px 0; }
+    .nav__burger span { display: block; width: 24px; height: 1.5px; background: var(--charcoal); }
+    .nav--dark { background: rgba(26,26,24,0.95); box-shadow: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav--dark .nav__logo { color: var(--cream); }
+    .nav--dark .nav__links a { color: rgba(245,240,232,0.7); }
+    .nav--dark .nav__links a.active-link { color: var(--ocean-light); }
+    .nav--dark .nav__burger span { background: var(--cream); }
+    .mobile-menu {
+      position: fixed; inset: 0; background: var(--charcoal); z-index: 150;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .mobile-menu.open { opacity: 1; pointer-events: all; }
+    .mobile-menu__close { position: absolute; top: 2rem; right: 2rem; color: #fff; font-size: 1.5rem; background: none; border: none; cursor: pointer; }
+    .mobile-menu ul { display: flex; flex-direction: column; align-items: center; gap: 2rem; list-style: none; }
+    .mobile-menu a { font-family: var(--font-serif); font-size: 2.2rem; color: var(--cream); transition: color var(--transition); }
+    .mobile-menu a:hover { color: var(--ocean-light); }
+
+    .footer { background: var(--charcoal); padding: 4rem; display: block; border-top: 1px solid rgba(255,255,255,0.06); }
+    .footer__top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 2rem; }
+    .footer__logo { font-family: var(--font-serif); font-size: 1.6rem; color: var(--cream); font-weight: 300; margin-bottom: 0.75rem; }
+    .footer__tagline { font-family: var(--font-serif); font-style: italic; font-size: 0.9rem; color: rgba(245,240,232,0.35); line-height: 1.6; }
+    .footer__links, .footer__socials { display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer__links a, .footer__socials a { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,240,232,0.4); transition: color var(--transition); }
+    .footer__links a:hover, .footer__socials a:hover { color: var(--ocean-light); }
+    .footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .footer__bottom p { font-size: 0.72rem; color: rgba(245,240,232,0.25); letter-spacing: 0.08em; }
+    .footer__bottom p:first-child { font-size: 0.68rem; color: rgba(245,240,232,0.2); letter-spacing: 0.06em; }
+
+    @media (max-width: 1024px) {
+      .nav { padding: 0.9rem 2rem; }
+      .nav__links { display: none; }
+      .nav__burger { display: flex; }
+      .footer { padding: 3rem 2rem; text-align: left; }
+      .footer__top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .footer__left { grid-column: 1 / -1; }
+      .footer__bottom { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 640px) {
+      .nav { padding: 0.9rem 1.25rem; }
+    }
+
+    /* ===== WRITING PAGE: EDITORIAL LAYOUT (Nov 2026 polish) ===== */
+    .page-hero { padding: 9.5rem 4rem 0; max-width: 1280px; margin: 0 auto; }
+    .page-hero__inner { padding-bottom: 3.5rem; }
+    .page-hero__desc { margin-bottom: 1.25rem; }
+    .page-hero__btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.75rem; }
+    .btn--line { background: transparent; color: var(--charcoal); border: 1px solid var(--charcoal); }
+    .btn--line:hover { background: var(--charcoal); color: var(--cream); }
+    .btn--quiet { background: transparent; color: var(--ocean); border: 1px solid var(--ocean-pale); }
+    .btn--quiet:hover { border-color: var(--ocean); }
+
+    .w-facts { display: grid; grid-template-columns: 1.4fr 1fr 0.8fr; gap: 2.5rem; padding: 2rem 0; border-bottom: 1px solid var(--sand-light); }
+    .w-facts dt { font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ocean); margin-bottom: 0.4rem; font-weight: 500; }
+    .w-facts dd { font-family: var(--font-serif); font-size: 1.15rem; line-height: 1.45; color: var(--charcoal); }
+    .w-index { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding: 1.25rem 0; }
+    .w-index a { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--charcoal-mid); transition: color var(--transition); }
+    .w-index a:hover { color: var(--ocean); }
+
+    .w-section { padding: 5.5rem 4rem; max-width: 1280px; margin: 0 auto; scroll-margin-top: 70px; }
+    .w-section--tint, .w-section--dark { max-width: none; }
+    .w-section--tint { background: var(--cream-dark); }
+    .w-section--dark { background: var(--charcoal); }
+    .w-section__inner { max-width: 1280px; margin: 0 auto; }
+    .w-section__head { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; margin-bottom: 3rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--sand-light); }
+    .w-section--dark .w-section__head { border-bottom-color: rgba(255,255,255,0.08); }
+    .w-eyebrow { font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ocean); margin-bottom: 1rem; font-weight: 500; }
+    .w-title { font-family: var(--font-serif); font-size: clamp(2.1rem, 3.8vw, 3.1rem); font-weight: 300; line-height: 1.1; color: var(--charcoal); }
+    .w-title em { font-style: italic; color: var(--ocean); }
+    .w-intro { font-size: 0.95rem; line-height: 1.85; color: var(--charcoal-mid); font-weight: 300; max-width: 34rem; }
+    .w-section--dark .w-eyebrow, .w-tideline .w-eyebrow { color: var(--ocean-light); }
+    .w-section--dark .w-title, .w-tideline .w-title { color: var(--cream); }
+    .w-section--dark .w-title em, .w-tideline .w-title em { color: var(--ocean-light); }
+    .w-section--dark .w-intro, .w-tideline .w-intro { color: rgba(245,240,232,0.6); }
+
+    .w-tag { font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ocean); }
+    .w-desc { font-size: 0.9rem; line-height: 1.8; color: var(--charcoal-mid); font-weight: 300; }
+    .w-excerpt { font-family: var(--font-serif); font-style: italic; font-size: 1.02rem; line-height: 1.7; color: var(--charcoal); border-left: 2px solid var(--ocean-pale); padding-left: 1rem; }
+    .w-read { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ocean); margin-top: auto; padding-top: 0.5rem; transition: color var(--transition); }
+
+    .w-feature { display: grid; grid-template-columns: 1.25fr 1fr; background: var(--cream-dark); margin-bottom: 1.5rem; transition: transform var(--transition); }
+    .w-feature__img { aspect-ratio: 16 / 10; overflow: hidden; }
+    .w-feature__img img, .w-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s ease; }
+    .w-feature__body { padding: 3rem; display: flex; flex-direction: column; gap: 1rem; justify-content: center; }
+    .w-feature__title { font-family: var(--font-serif); font-size: clamp(1.7rem, 2.6vw, 2.3rem); font-weight: 400; line-height: 1.15; color: var(--charcoal); }
+
+    .w-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .w-card { display: flex; flex-direction: column; background: var(--cream-dark); cursor: pointer; transition: transform var(--transition); }
+    .w-section--tint .w-card { background: var(--cream); }
+    .w-card__img { aspect-ratio: 3 / 2; overflow: hidden; }
+    .w-card__body { padding: 2.25rem; display: flex; flex-direction: column; gap: 0.85rem; flex: 1; }
+    .w-card__title { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 400; line-height: 1.2; color: var(--charcoal); }
+    .w-feature:hover, .w-card:hover, .w-spec__card:hover, .w-poem:hover { transform: translateY(-3px); }
+    .w-feature:hover img, .w-card:hover img { transform: scale(1.03); }
+    .w-feature:hover .w-read, .w-card:hover .w-read, .w-spec__card:hover .w-read { color: var(--charcoal); }
+    .w-card:focus-visible, .w-poem:focus-visible, .w-spec__card:focus-visible, .w-feature:focus-visible { outline: 2px solid var(--ocean); outline-offset: 3px; }
+
+    .w-poems { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .w-poem { background: rgba(255,255,255,0.04); border-top: 2px solid var(--ocean); padding: 2.25rem; display: flex; flex-direction: column; gap: 1rem; cursor: pointer; transition: transform var(--transition), background var(--transition); }
+    .w-poem:hover { background: rgba(255,255,255,0.07); }
+    .w-poem .w-tag, .w-poem .w-read { color: var(--ocean-light); }
+    .w-poem:hover .w-read { color: var(--cream); }
+    .w-poem__title { font-family: var(--font-serif); font-size: 1.7rem; font-weight: 400; color: var(--cream); line-height: 1.15; }
+    .w-poem__excerpt { font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; line-height: 1.7; color: rgba(245,240,232,0.72); flex: 1; }
+
+    .w-spec { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .w-spec__card { background: var(--cream-dark); padding: 2.25rem; display: flex; flex-direction: column; gap: 0.85rem; cursor: pointer; transition: transform var(--transition); border-left: 2px solid var(--ocean-pale); }
+    .w-spec__title { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 400; line-height: 1.2; color: var(--charcoal); }
+
+    .w-tideline { background: var(--charcoal); padding: 5rem 4rem; border-top: 1px solid rgba(255,255,255,0.06); scroll-margin-top: 70px; }
+    .w-tideline__inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: end; }
+    .w-tideline .w-intro { margin-top: 1.5rem; }
+    .w-tideline__signup { display: flex; flex-direction: column; gap: 1rem; }
+    .w-tideline__label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,240,232,0.45); }
+    .w-tideline .substack-strip__form input { flex: 1; width: auto; min-width: 0; }
+    .w-tideline__all { color: var(--ocean-light); }
+    .w-tideline__all:hover { color: var(--cream); }
+    .hire-section__note a { color: inherit; border-bottom: 1px solid currentColor; }
+
+    /* Modal pictures: Joe's own photos where they fit, none for poems and spec samples */
+    .writing-modal__img { display: none; }
+    #modal-cornwall .writing-modal__img, #modal-jackapoodles .writing-modal__img, #modal-adrift .writing-modal__img { display: block; background-size: cover; background-position: center; }
+    #modal-cornwall .writing-modal__img { background-image: url('photo_stives.jpg'); }
+    #modal-jackapoodles .writing-modal__img { background-image: url('photo_cliffpath.jpg'); }
+    #modal-adrift .writing-modal__img { background-image: url('https://res.cloudinary.com/daw9qytcn/image/upload/f_auto,q_auto,w_1000/v1781009778/adrift_cover.jpg_aotbqs.jpg'); }
+    .writing-modal__body { padding-top: 4.5rem; }
+
+    @media (max-width: 1024px) {
+      .page-hero { padding: 7.5rem 2rem 0; }
+      .w-facts { grid-template-columns: 1fr; gap: 1.25rem; }
+      .w-section { padding: 4rem 2rem; }
+      .w-section__head { grid-template-columns: 1fr; gap: 1.25rem; }
+      .w-feature { grid-template-columns: 1fr; }
+      .w-feature__body { padding: 2rem; }
+      .w-poems { grid-template-columns: 1fr; }
+      .w-tideline { padding: 4rem 2rem; }
+      .w-tideline__inner { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    @media (max-width: 700px) {
+      .page-hero { padding: 6.5rem 1.25rem 0; }
+      .w-section, .w-tideline { padding: 3.5rem 1.25rem; }
+      .w-grid, .w-spec { grid-template-columns: 1fr; }
+      .w-card__body, .w-spec__card, .w-poem, .w-feature__body { padding: 1.6rem; }
+      .hire-section { padding: 3.5rem 1.25rem; }
+      .writing-modal { padding: 0.75rem; }
+      .writing-modal__body { padding: 3.75rem 1.5rem 2rem; }
+      .writing-modal__img { height: 200px; }
+      .writing-modal__title { font-size: 1.8rem; }
+    }
   </style>
 </head>
 <body>
 
-  <nav class="nav">
+  <nav class="nav" id="nav">
     <a href="index.html" class="nav__logo">Joe Kerven</a>
-    <div class="nav__links">
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="writing.html" class="active">Writing</a>
-      <a href="ugc.html">Brand Work</a>
-      <a href="index.html#contact">Contact</a>
-    </div>
-    <a href="index.html" class="nav__back">← Back to site</a>
+    <ul class="nav__links">
+      <li><a href="index.html#selected-work">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="index.html#journal">Journal</a></li>
+      <li><a href="writing.html" class="active-link">Writing</a></li>
+      <li><a href="ugc.html">Brand Work</a></li>
+      <li><a href="index.html#contact" class="nav__cta">Get In Touch</a></li>
+    </ul>
+    <button class="nav__burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
 
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu__close" id="menuClose" aria-label="Close menu">✕</button>
+    <ul>
+      <li><a href="index.html#selected-work" class="mobile-link">Work</a></li>
+      <li><a href="index.html#about" class="mobile-link">About</a></li>
+      <li><a href="services.html" class="mobile-link">Services</a></li>
+      <li><a href="index.html#journal" class="mobile-link">Journal</a></li>
+      <li><a href="writing.html" class="mobile-link">Writing</a></li>
+      <li><a href="ugc.html" class="mobile-link">Brand Work</a></li>
+      <li><a href="index.html#contact" class="mobile-link">Get In Touch</a></li>
+    </ul>
+  </div>
+
   <!-- PAGE HERO -->
-  <div class="page-hero">
+  <header class="page-hero">
     <div class="page-hero__inner">
       <div>
         <p class="page-hero__eyebrow">Writing · Joe Kerven</p>
@@ -424,256 +607,210 @@
       </div>
       <div>
         <p class="page-hero__desc">In a world of digital fakeness, experience is the true currency. Everything I write comes from a life actually lived. Ocean, rainforest, surf breaks, mountain slopes. The difference is that I help people connect with the world they live in.</p>
-        <p class="page-hero__desc">I'm available for commissions, brand collaborations, and regular writing work. I also write a Substack. Dispatches from the wild, whenever something is worth saying.</p>
+        <p class="page-hero__desc">I write about the natural world for conservation organisations, scientists, publications and brands, and I publish my own work on The Tide Line, my Substack.</p>
+        <div class="page-hero__btns">
+          <a href="index.html?service=Writing#contact" class="btn btn--ocean">Commission Writing →</a>
+          <a href="https://joekerven.substack.com" class="btn btn--line">Read The Tide Line →</a>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- HIRE + SUBSTACK CTA STRIP -->
-  <div class="cta-strip">
-    <div class="cta-strip__left">
-      <div class="cta-strip__item">
-        <span class="cta-strip__label">Available for</span>
-        <span class="cta-strip__value">Commissions & Brand Work</span>
+    <dl class="w-facts">
+      <div class="w-facts__item">
+        <dt>What I write about</dt>
+        <dd>Marine life and coral reefs, sharks and fisheries, wildlife behaviour, rainforests, surf and the outdoors</dd>
       </div>
-      <div class="cta-strip__divider"></div>
-      <div class="cta-strip__item">
-        <span class="cta-strip__label">Follow the writing</span>
-        <span class="cta-strip__value">Substack · The Tide Line</span>
+      <div class="w-facts__item">
+        <dt>What I write</dt>
+        <dd>Investigations, science explainers, essays, poetry and brand copy</dd>
       </div>
-      <div class="cta-strip__divider"></div>
-      <div class="cta-strip__item">
-        <span class="cta-strip__label">Currently writing from</span>
-        <span class="cta-strip__value">Peru, Amazon Rainforest</span>
+      <div class="w-facts__item">
+        <dt>Currently writing from</dt>
+        <dd>Peru, Amazon Rainforest</dd>
       </div>
-    </div>
-    <div class="cta-strip__btns">
-      <a href="index.html#contact" class="btn btn--ocean">Hire Me →</a>
-      <a href="https://joekerven.substack.com" class="btn btn--outline">Follow on Substack →</a>
-    </div>
-  </div>
+    </dl>
 
-  <!-- FILTER NAV -->
-  <div class="filter-nav">
-    <button class="filter-btn active" data-filter="all">All</button>
-    <button class="filter-btn" data-filter="travel">Travel</button>
-    <button class="filter-btn" data-filter="science">Science</button>
-    <button class="filter-btn" data-filter="poetry">Poetry</button>
-    <button class="filter-btn" data-filter="essay">Personal Essays</button>
-    <button class="filter-btn" data-filter="brand">Brand Copy</button>
-  </div>
+    <nav class="w-index" aria-label="Writing sections">
+      <a href="#science">Science &amp; Conservation</a>
+      <a href="#essays">Essays &amp; Travel</a>
+      <a href="#poetry">Poetry</a>
+      <a href="#brand">Brand Copy</a>
+      <a href="#tideline">The Tide Line</a>
+    </nav>
+  </header>
 
-  <!-- WRITING GRID -->
-  <div class="writing-section">
-
-    <!-- TRAVEL WRITING -->
-    <div class="writing-section__category-label">Travel Writing <span>· Places I've actually been</span></div>
-    <div class="writing-grid" id="writingGrid">
-
-      <div class="writing-card writing-card--featured" data-category="travel" onclick="openModal('cornwall')">
-        <div class="writing-card__img"><img src="https://images.unsplash.com/photo-1625994978657-c4cac5f7df14?auto=format&fit=crop&w=800&q=80" alt="Cornwall beach" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
-        <div class="writing-card__content">
-          <span class="writing-card__tag">Travel Essay</span>
-          <h2 class="writing-card__title">Why This Cornish Beach Still Takes My Breath Away</h2>
-          <p class="writing-card__desc">Five summers as a surf instructor in Polzeath, Cornwall. Flooded tents, sunset pizzas, Saturday mornings with my granny, and sunsets that make you forget your phone exists.</p>
-          <p class="writing-card__excerpt">"The sun and sea dance in a tango of wild love. The light flirts across the waves, turning the sea spray to star drops, as if the night sky had been ripped open."</p>
-          <span class="writing-card__read">Read full essay →</span>
-        </div>
+  <!-- SCIENCE AND CONSERVATION -->
+  <section class="w-section" id="science">
+    <div class="w-section__head">
+      <div>
+        <p class="w-eyebrow">Science &amp; Conservation</p>
+        <h2 class="w-title">Complex ideas,<br/><em>plain language</em></h2>
       </div>
-
-      </div>
-
-      </div>
-
+      <p class="w-intro">Investigations and explainers built on my background in conservation biology. Properly evidenced, and written to be read to the end.</p>
     </div>
 
-    <!-- SCIENCE COMMUNICATION -->
-    <div class="writing-section__category-label">Science Communication <span>· Complex ideas, plain language</span></div>
-    <div class="writing-grid">
+    <a href="https://joekerven.substack.com/p/684-fins-one-lab-and-a-species-running" class="w-feature">
+      <div class="w-feature__img"><img src="https://res.cloudinary.com/daw9qytcn/image/upload/f_auto,q_auto,w_1200/v1780498205/photo_seaSnake.jpg.jpg" alt="A banded sea snake swimming over a reef" loading="lazy" /></div>
+      <div class="w-feature__body">
+        <span class="w-tag">Investigative writing · The Tide Line</span>
+        <h3 class="w-feature__title">684 Fins, One Lab, and a Species Running Out of Time</h3>
+        <p class="w-desc">On DNA, deception, and what's really for sale in Singapore's shark fin markets.</p>
+        <span class="w-read">Read on Substack →</span>
+      </div>
+    </a>
 
-      <div class="writing-card writing-card--featured" data-category="science" onclick="openModal('jackapoodles')">
-        <div class="writing-card__img"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800&q=80" alt="Jackapoodles" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
-        <div class="writing-card__content">
-          <span class="writing-card__tag">Science Communication</span>
-          <h2 class="writing-card__title">Why Jackapoodles Are Going to Save Our Oceans</h2>
-          <p class="writing-card__desc">Coral bleaching, selective breeding, and why David Attenborough thinks the ocean is our last hope. Complex marine biology made funny, urgent, and worth reading.</p>
-          <p class="writing-card__excerpt">"Imagine being stuck in a hot bath. Forever. Just a full sweat session from hell. You're like a dried-out prune, dizzy, and your rubber duck has melted. That's what it's like for coral right now."</p>
-          <span class="writing-card__read">Read full piece →</span>
+    <div class="w-grid">
+      <article class="w-card" data-modal="jackapoodles" tabindex="0" role="button" aria-label="Read Why Jackapoodles Are Going to Save Our Oceans">
+        <div class="w-card__img"><img src="photo_cliffpath.jpg" alt="Joe on a cliff path above the sea" loading="lazy" /></div>
+        <div class="w-card__body">
+          <span class="w-tag">Science communication</span>
+          <h3 class="w-card__title">Why Jackapoodles Are Going to Save Our Oceans</h3>
+          <p class="w-desc">Coral bleaching, selective breeding, and why David Attenborough thinks the ocean is our last hope. Complex marine biology made funny, urgent, and worth reading.</p>
+          <p class="w-excerpt">"Imagine being stuck in a hot bath. Forever. Just a full sweat session from hell. You're like a dried-out prune, dizzy, and your rubber duck has melted. That's what it's like for coral right now."</p>
+          <span class="w-read">Read the piece →</span>
         </div>
-      </div>
+      </article>
 
-      </div>
-
+      <a href="https://joekerven.substack.com/p/the-sheep-that-are-too-scared-to" class="w-card">
+        <div class="w-card__img"><img src="https://res.cloudinary.com/daw9qytcn/image/upload/f_auto,q_auto,w_1000/v1780498202/photo_ferry_smile.jpg.jpg" alt="Joe smiling on a ferry deck" loading="lazy" /></div>
+        <div class="w-card__body">
+          <span class="w-tag">Wildlife science · The Tide Line</span>
+          <h3 class="w-card__title">The Sheep That Are Too Scared to Eat</h3>
+          <p class="w-desc">On fear, foraging, and a population in freefall.</p>
+          <span class="w-read">Read on Substack →</span>
+        </div>
+      </a>
     </div>
+  </section>
 
-    <!-- POETRY -->
-    <div class="writing-section__category-label">Poetry <span>· Stories that make people notice</span></div>
-    <div class="writing-grid">
-
-      <div class="writing-card writing-card--featured writing-card--poem" data-category="poetry" onclick="openModal('incandescent')">
-        <div class="writing-card__img"><img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=800&q=80" alt="Stars at night" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
-        <div class="writing-card__content">
-          <span class="writing-card__tag">Motivation</span>
-          <h2 class="writing-card__title">Be Incandescent</h2>
-          <p class="writing-card__desc">On making yourself magnificent in every tiny thing. The shower, the kitchen, the stars. Written as a letter. Read as a reminder.</p>
-          <p class="writing-card__excerpt">"Shower with gusto. Spread your butter with elegance. Dance in that kitchen with such ferocity the house threatens to dance right alongside you."</p>
-          <span class="writing-card__read">Read poem →</span>
-        </div>
-      </div>
-
-      <div class="writing-card writing-card--poem" data-category="poetry" onclick="openModal('swallow')">
-        <div class="writing-card__img"><img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=800&q=80" alt="The Swallow" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
-        <div class="writing-card__content">
-          <span class="writing-card__tag">Love</span>
-          <h2 class="writing-card__title">The Swallow</h2>
-          <p class="writing-card__desc">A poem about freedom, joy, and the person who reminds you of a bird cartwheeling across the evening sky.</p>
-          <p class="writing-card__excerpt">"She was freedom incarnate, beautiful elegance mirrored against the evening light..."</p>
-          <span class="writing-card__read">Read poem →</span>
-        </div>
-      </div>
-
-      <div class="writing-card writing-card--poem" data-category="poetry" onclick="openModal('odyssey')">
-        <div class="writing-card__img"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80" alt="Mountain peak above clouds at sunrise" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
-        <div class="writing-card__content">
-          <span class="writing-card__tag">Motivation</span>
-          <h2 class="writing-card__title">Be an Odyssey</h2>
-          <p class="writing-card__desc">Don't aim to not fail. Dare the earth to rise up and strike you down with the sheer excellence of the life you are living.</p>
-          <p class="writing-card__excerpt">"Don't be a boring book. Be an odyssey."</p>
-          <span class="writing-card__read">Read poem →</span>
-        </div>
-      </div>
-
-      </div>
-
-    </div>
-
-
-    <!-- BRAND COPY -->
-    <div class="writing-section__category-label">Brand Copy <span>· Spec work & samples</span></div>
-    <div class="writing-grid">
-
-      <div class="writing-card" data-category="brand" onclick="openModal('conservation')">
-        <div class="writing-card__img"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80" alt="Ocean horizon" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
-        <div class="writing-card__content">
-          <span class="writing-card__tag">Campaign Copy · Spec</span>
-          <h2 class="writing-card__title">Marine Conservation · "Look Closer" Campaign</h2>
-          <p class="writing-card__desc">Campaign copy for a marine conservation NGO. The brief: make people care about the ocean who've never seen it.</p>
-          <p class="writing-card__excerpt">"The ocean doesn't need your sympathy. It needs your attention."</p>
-          <span class="writing-card__read">View sample →</span>
-        </div>
-      </div>
-
-      <div class="writing-card" data-category="brand" onclick="openModal('surf')">
-        <div class="writing-card__img"><img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=800&q=80" alt="Surfer riding a wave" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
-        <div class="writing-card__content">
-          <span class="writing-card__tag">Brand Essay · Spec</span>
-          <h2 class="writing-card__title">Surf Brand · "Why We Surf"</h2>
-          <p class="writing-card__desc">A long-form brand essay for a surf lifestyle company. Part origin story, part manifesto.</p>
-          <p class="writing-card__excerpt">"Nobody teaches you to love the ocean. It just happens one morning, salt in your hair, and suddenly you understand."</p>
-          <span class="writing-card__read">View sample →</span>
-        </div>
-      </div>
-
-      <div class="writing-card" data-category="brand" onclick="openModal('athlete')">
-        <div class="writing-card__img"><img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=800&q=80" alt="Athletic training" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
-        <div class="writing-card__content">
-          <span class="writing-card__tag">Campaign Copy · Spec</span>
-          <h2 class="writing-card__title">Athletic Brand · "Don't Just Survive"</h2>
-          <p class="writing-card__desc">Campaign copy for an athletic lifestyle brand. Raw, direct, no fluff.</p>
-          <p class="writing-card__excerpt">"Burn. Set your heart ablaze and show the world you're here to thrive, not just survive."</p>
-          <span class="writing-card__read">View sample →</span>
-        </div>
-      </div>
-
-      <div class="writing-card" data-category="brand" onclick="openModal('growth')">
-        <div class="writing-card__img"><img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=800&q=80" alt="Swimmer pushing limits" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
-        <div class="writing-card__content">
-          <span class="writing-card__tag">Landing Page · Spec</span>
-          <h2 class="writing-card__title">Personal Growth Brand · Homepage</h2>
-          <p class="writing-card__desc">Spec homepage copy for a personal development brand. The brief: make people feel something before they see a price.</p>
-          <p class="writing-card__excerpt">"You are a half-carved statue. An unfinished work of art. You hold the hammer. You always have."</p>
-          <span class="writing-card__read">View sample →</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- FROM THE TIDE LINE ARCHIVE -->
-  <section class="tideline-archive">
-    <div class="tideline-archive__inner">
-      <div class="tideline-archive__header">
+  <!-- ESSAYS AND TRAVEL -->
+  <section class="w-section w-section--tint" id="essays">
+    <div class="w-section__inner">
+      <div class="w-section__head">
         <div>
-          <p class="tideline-archive__eyebrow">The Tide Line on Substack</p>
-          <h2 class="tideline-archive__title">From The Tide Line</h2>
+          <p class="w-eyebrow">Essays &amp; Travel</p>
+          <h2 class="w-title">Places I've<br/><em>actually been</em></h2>
         </div>
-        <a href="https://joekerven.substack.com" class="tideline-archive__link">Read all posts →</a>
+        <p class="w-intro">Personal essays and travel writing. The people, places and moments behind the work.</p>
       </div>
-      <div class="tideline-archive__grid">
 
-        <a href="https://joekerven.substack.com/p/684-fins-one-lab-and-a-species-running" class="tideline-archive__card">
-          <div class="tideline-archive__card-img">
-            <img src="https://res.cloudinary.com/daw9qytcn/image/upload/f_auto,q_auto,w_1000/v1780498205/photo_seaSnake.jpg.jpg" alt="684 Fins, One Lab, and a Species Running Out of Time" />
+      <div class="w-grid">
+        <article class="w-card" data-modal="cornwall" tabindex="0" role="button" aria-label="Read Why This Cornish Beach Still Takes My Breath Away">
+          <div class="w-card__img"><img src="photo_stives.jpg" alt="Joe in the sea at St Ives, Cornwall" loading="lazy" /></div>
+          <div class="w-card__body">
+            <span class="w-tag">Travel essay · Cornwall</span>
+            <h3 class="w-card__title">Why This Cornish Beach Still Takes My Breath Away</h3>
+            <p class="w-desc">Five summers as a surf instructor in Polzeath, Cornwall. Flooded tents, sunset pizzas, Saturday mornings with my granny, and sunsets that make you forget your phone exists.</p>
+            <p class="w-excerpt">"The sun and sea dance in a tango of wild love. The light flirts across the waves, turning the sea spray to star drops, as if the night sky had been ripped open."</p>
+            <span class="w-read">Read the essay →</span>
           </div>
-          <div class="tideline-archive__card-content">
-            <span class="tideline-archive__card-tag">Marine Science</span>
-            <p class="tideline-archive__card-title">684 Fins, One Lab, and a Species Running Out of Time</p>
-            <p class="tideline-archive__card-desc">On DNA, deception, and what's really for sale in Singapore's shark fin markets.</p>
-            <span class="tideline-archive__card-read">Read on Substack →</span>
+        </article>
+
+        <a href="https://joekerven.substack.com/p/adrift" class="w-card">
+          <div class="w-card__img"><img src="https://res.cloudinary.com/daw9qytcn/image/upload/f_auto,q_auto,w_1000/v1781009778/adrift_cover.jpg_aotbqs.jpg" alt="Two friends silhouetted against a sunset over the sea" loading="lazy" /></div>
+          <div class="w-card__body">
+            <span class="w-tag">Personal essay · The Tide Line</span>
+            <h3 class="w-card__title">Adrift</h3>
+            <p class="w-desc">On finishing university, drowning in everyone else's advice, and the moment you decide to take the reins back.</p>
+            <span class="w-read">Read on Substack →</span>
           </div>
         </a>
-
-        <a href="https://joekerven.substack.com/p/the-sheep-that-are-too-scared-to" class="tideline-archive__card">
-          <div class="tideline-archive__card-img">
-            <img src="https://res.cloudinary.com/daw9qytcn/image/upload/f_auto,q_auto,w_1000/v1780498202/photo_ferry_smile.jpg.jpg" alt="The Sheep That Are Too Scared to Eat" />
-          </div>
-          <div class="tideline-archive__card-content">
-            <span class="tideline-archive__card-tag">Wildlife Science</span>
-            <p class="tideline-archive__card-title">The Sheep That Are Too Scared to Eat</p>
-            <p class="tideline-archive__card-desc">On fear, foraging, and a population in freefall.</p>
-            <span class="tideline-archive__card-read">Read on Substack →</span>
-          </div>
-        </a>
-
-        <a href="https://joekerven.substack.com/p/adrift" class="tideline-archive__card">
-          <div class="tideline-archive__card-img">
-            <img src="https://res.cloudinary.com/daw9qytcn/image/upload/f_auto,q_auto,w_1000/v1781009778/adrift_cover.jpg_aotbqs.jpg" alt="Adrift" />
-          </div>
-          <div class="tideline-archive__card-content">
-            <span class="tideline-archive__card-tag">Personal Essay</span>
-            <p class="tideline-archive__card-title">Adrift</p>
-            <p class="tideline-archive__card-desc">On finishing university, drowning in everyone else's advice, and the moment you decide to take the reins back.</p>
-            <span class="tideline-archive__card-read">Read on Substack →</span>
-          </div>
-        </a>
-
       </div>
     </div>
   </section>
 
-  <!-- SUBSTACK STRIP -->
-  <section class="substack-strip" id="substack">
-    <div class="substack-strip__inner">
-      <div class="substack-strip__text">
-        <p class="substack-strip__title">The Tide Line · The Substack</p>
-        <p class="substack-strip__desc">Poetry, science, travel dispatches and personal essays. Whenever something is worth saying. No schedule, no noise.</p>
-      </div>
-      <a href="https://joekerven.substack.com/p/684-fins-one-lab-and-a-species-running" class="substack-featured-card">
-        <div class="substack-featured-card__img">
-          <img src="https://res.cloudinary.com/daw9qytcn/image/upload/f_auto,q_auto,w_1000/v1780498205/photo_seaSnake.jpg.jpg" alt="684 Fins, One Lab, and a Species Running Out of Time" style="width:100%;height:100%;object-fit:cover;display:block;" />
-        </div>
+  <!-- POETRY -->
+  <section class="w-section w-section--dark" id="poetry">
+    <div class="w-section__inner">
+      <div class="w-section__head">
         <div>
-          <span class="substack-featured-card__tag">Latest post</span>
-          <p class="substack-featured-card__title">684 Fins, One Lab, and a Species Running Out of Time</p>
-          <p class="substack-featured-card__desc">On DNA, deception, and what's really for sale in Singapore's shark fin markets.</p>
-          <span class="substack-featured-card__read">Read →</span>
+          <p class="w-eyebrow">Poetry</p>
+          <h2 class="w-title">Stories that make<br/><em>people notice</em></h2>
         </div>
-      </a>
-      <div class="substack-strip__form">
-        <input type="email" placeholder="your@email.com" id="substackEmail" />
-        <button class="btn btn--ocean" onclick="subscribeEmail()">Subscribe →</button>
+        <p class="w-intro">Short poems about living fully, freedom and the natural world.</p>
       </div>
-      <a href="https://joekerven.substack.com" class="btn btn--outline">Read on Substack →</a>
+
+      <div class="w-poems">
+        <article class="w-poem" data-modal="incandescent" tabindex="0" role="button" aria-label="Read the poem Be Incandescent">
+          <span class="w-tag">Motivation</span>
+          <h3 class="w-poem__title">Be Incandescent</h3>
+          <p class="w-poem__excerpt">"Shower with gusto. Spread your butter with elegance. Dance in that kitchen with such ferocity the house threatens to dance right alongside you."</p>
+          <span class="w-read">Read poem →</span>
+        </article>
+        <article class="w-poem" data-modal="swallow" tabindex="0" role="button" aria-label="Read the poem The Swallow">
+          <span class="w-tag">Love</span>
+          <h3 class="w-poem__title">The Swallow</h3>
+          <p class="w-poem__excerpt">"She was freedom incarnate, beautiful elegance mirrored against the evening light..."</p>
+          <span class="w-read">Read poem →</span>
+        </article>
+        <article class="w-poem" data-modal="odyssey" tabindex="0" role="button" aria-label="Read the poem Be an Odyssey">
+          <span class="w-tag">Motivation</span>
+          <h3 class="w-poem__title">Be an Odyssey</h3>
+          <p class="w-poem__excerpt">"Don't be a boring book. Be an odyssey."</p>
+          <span class="w-read">Read poem →</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND COPY -->
+  <section class="w-section" id="brand">
+    <div class="w-section__head">
+      <div>
+        <p class="w-eyebrow">Brand Copy</p>
+        <h2 class="w-title">Spec work<br/><em>&amp; samples</em></h2>
+      </div>
+      <p class="w-intro">Written to show range and voice. These are spec pieces, not commissioned work.</p>
+    </div>
+
+    <div class="w-spec">
+      <article class="w-spec__card" data-modal="conservation" tabindex="0" role="button" aria-label="View the Look Closer campaign sample">
+        <span class="w-tag">Campaign copy · Spec</span>
+        <h3 class="w-spec__title">Marine Conservation · "Look Closer"</h3>
+        <p class="w-desc">Campaign copy for a marine conservation NGO. The brief: make people care about the ocean who've never seen it.</p>
+        <p class="w-excerpt">"The ocean doesn't need your sympathy. It needs your attention."</p>
+        <span class="w-read">View sample →</span>
+      </article>
+      <article class="w-spec__card" data-modal="surf" tabindex="0" role="button" aria-label="View the Why We Surf sample">
+        <span class="w-tag">Brand essay · Spec</span>
+        <h3 class="w-spec__title">Surf Brand · "Why We Surf"</h3>
+        <p class="w-desc">A long-form brand essay for a surf lifestyle company. Part origin story, part manifesto.</p>
+        <p class="w-excerpt">"Nobody teaches you to love the ocean. It just happens one morning, salt in your hair, and suddenly you understand."</p>
+        <span class="w-read">View sample →</span>
+      </article>
+      <article class="w-spec__card" data-modal="athlete" tabindex="0" role="button" aria-label="View the Don't Just Survive sample">
+        <span class="w-tag">Campaign copy · Spec</span>
+        <h3 class="w-spec__title">Athletic Brand · "Don't Just Survive"</h3>
+        <p class="w-desc">Campaign copy for an athletic lifestyle brand. Raw, direct, no fluff.</p>
+        <p class="w-excerpt">"Burn. Set your heart ablaze and show the world you're here to thrive, not just survive."</p>
+        <span class="w-read">View sample →</span>
+      </article>
+      <article class="w-spec__card" data-modal="growth" tabindex="0" role="button" aria-label="View the personal growth homepage sample">
+        <span class="w-tag">Landing page · Spec</span>
+        <h3 class="w-spec__title">Personal Growth Brand · Homepage</h3>
+        <p class="w-desc">Spec homepage copy for a personal development brand. The brief: make people feel something before they see a price.</p>
+        <p class="w-excerpt">"You are a half-carved statue. An unfinished work of art. You hold the hammer. You always have."</p>
+        <span class="w-read">View sample →</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- THE TIDE LINE -->
+  <section class="w-tideline" id="tideline">
+    <div class="w-tideline__inner">
+      <div>
+        <p class="w-eyebrow">The Tide Line · The Substack</p>
+        <h2 class="w-title">Dispatches<br/><em>from the wild</em></h2>
+        <p class="w-intro">Poetry, science, travel dispatches and personal essays. Whenever something is worth saying. No schedule, no noise.</p>
+      </div>
+      <div class="w-tideline__signup">
+        <label for="substackEmail" class="w-tideline__label">Get new posts by email</label>
+        <div class="substack-strip__form">
+          <input type="email" placeholder="your@email.com" id="substackEmail" />
+          <button class="btn btn--ocean" onclick="subscribeEmail()">Subscribe →</button>
+        </div>
+        <a href="https://joekerven.substack.com" class="w-read w-tideline__all">Read all posts on Substack →</a>
+      </div>
     </div>
   </section>
 
@@ -686,21 +823,21 @@
           <h2 class="hire-section__title">Need something<br/><em>written well?</em></h2>
         </div>
         <div>
-          <p class="hire-section__desc">I write for brands, publications, and organisations in the outdoor, ocean, travel, conservation, and lifestyle space. My background in science means the work is properly evidenced. My life in the wild is what makes it real.</p>
+          <p class="hire-section__desc">I write for conservation organisations, scientists, publications and brands in the ocean, outdoor and travel space. My background in science means the work is properly evidenced. My life in the wild is what makes it real.</p>
         </div>
       </div>
       <div class="hire-offerings">
         <div class="hire-offering">
           <span class="hire-offering__num">01</span>
           <div>
-            <h4>Content Creation & Storytelling</h4>
-            <p>I love to work naturally in the outdoors. Ocean, rainforest, mountains, surf breaks. Available globally whilst travelling.</p>
+            <h4>Science &amp; Conservation Writing</h4>
+            <p>Field stories, explainers and articles that turn research and conservation work into something people want to read.</p>
           </div>
         </div>
         <div class="hire-offering">
           <span class="hire-offering__num">02</span>
           <div>
-            <h4>Writing & Copywriting</h4>
+            <h4>Writing &amp; Copywriting</h4>
             <p>Travel essays, science communication, brand copy, social captions, email sequences. Written from real experience.</p>
           </div>
         </div>
@@ -713,12 +850,13 @@
         </div>
       </div>
       <div class="hire-section__cta">
-        <a href="index.html#contact" class="btn btn--dark">Get In Touch →</a>
-        <a href="mailto:heyjoekerven@gmail.com" class="btn btn--ocean">heyjoekerven@gmail.com</a>
-        <span class="hire-section__note">Usually responds within 48 hours.</span>
+        <a href="index.html?service=Writing#contact" class="btn btn--dark">Get In Touch →</a>
+        <a href="services.html" class="btn btn--quiet">See How I Work With Organisations →</a>
+        <span class="hire-section__note"><a href="mailto:heyjoekerven@gmail.com">heyjoekerven@gmail.com</a> · Usually responds within 48 hours.</span>
       </div>
     </div>
   </section>
+
 
   <!-- MODALS -->
   <div class="writing-modal" id="modal-cornwall">
@@ -979,33 +1117,37 @@ Be an odyssey.</em></p>      </div>
   </div>
 
   <footer class="footer">
-    <div class="footer__logo">Joe Kerven</div>
-    <a href="index.html" class="footer__back">← Back to main site</a>
+    <div class="footer__top">
+      <div class="footer__left">
+        <div class="footer__logo">Joe Kerven</div>
+        <p class="footer__tagline">"You'll never be younger than you are right now."</p>
+      </div>
+      <div class="footer__links">
+        <a href="index.html#about">About</a>
+        <a href="services.html">Services</a>
+        <a href="index.html#journal">Journal</a>
+        <a href="writing.html">Writing</a>
+        <a href="ugc.html">Brand Work</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="footer__socials">
+        <a href="https://www.tiktok.com/@joe_kerven" target="_blank">TikTok</a>
+        <a href="https://www.instagram.com/joekerven" target="_blank">Instagram</a>
+        <a href="mailto:heyjoekerven@gmail.com">Email</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Joe Kerven · BSc Conservation Biology & Ecology (1st) · PADI Rescue Diver · ISA Surf Instructor</p>
+      <p>Currently: Peru</p>
+    </div>
   </footer>
 
   <script>
-    // Filter
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const allCards = document.querySelectorAll('.writing-card');
-    const categoryLabels = document.querySelectorAll('.writing-section__category-label');
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        allCards.forEach(card => {
-          card.style.display = (filter === 'all' || card.dataset.category === filter) ? '' : 'none';
-        });
-        // Hide empty category labels
-        document.querySelectorAll('.writing-grid').forEach(grid => {
-          const visibleCards = grid.querySelectorAll('.writing-card:not([style*="display: none"])');
-          const label = grid.previousElementSibling;
-          if (label && label.classList.contains('writing-section__category-label')) {
-            label.style.display = visibleCards.length === 0 ? 'none' : '';
-          }
-          grid.style.display = visibleCards.length === 0 ? 'none' : '';
-        });
+    // Open a piece in its reading window (click or Enter)
+    document.querySelectorAll('[data-modal]').forEach(function (card) {
+      card.addEventListener('click', function () { openModal(card.dataset.modal); });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card.dataset.modal); }
       });
     });
 
@@ -1042,6 +1184,18 @@ Be an odyssey.</em></p>      </div>
         window.open('https://joekerven.substack.com/subscribe', '_blank');
       }
     }
+
+    // Mobile menu (same behaviour as the homepage and Services)
+    (function () {
+      var burger = document.getElementById('burger');
+      var menu = document.getElementById('mobileMenu');
+      var close = document.getElementById('menuClose');
+      if (!burger || !menu) return;
+      function shut() { menu.classList.remove('open'); document.body.style.overflow = ''; }
+      burger.addEventListener('click', function () { menu.classList.add('open'); document.body.style.overflow = 'hidden'; });
+      if (close) close.addEventListener('click', shut);
+      menu.querySelectorAll('.mobile-link').forEach(function (a) { a.addEventListener('click', shut); });
+    })();
   </script>
 
 </body>

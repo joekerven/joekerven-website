@@ -221,21 +221,96 @@
       .stats-grid { grid-template-columns: 1fr 1fr; }
       .page-hero__btns { flex-direction: column; align-items: flex-start; }
     }
+
+    /* ===== SHARED NAV, MOBILE MENU AND FOOTER (same as homepage and Services) ===== */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 4rem;
+      background: rgba(245,240,232,0.96); backdrop-filter: blur(12px);
+      box-shadow: 0 1px 20px rgba(26,26,24,0.08); border-bottom: none;
+    }
+    .nav__logo { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 400; color: var(--charcoal); letter-spacing: 0.08em; }
+    .nav__links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+    .nav__links a { font-size: 0.75rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--charcoal); transition: color var(--transition); border: none; padding: 0; }
+    .nav__links a:hover { color: var(--ocean-light) !important; }
+    .nav__links a.active-link { color: var(--ocean); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+    .nav__links a.nav__cta { background: var(--ocean); color: #fff !important; padding: 0.55rem 1.3rem; }
+    .nav__links a.nav__cta:hover { background: var(--ocean-light); color: #fff !important; }
+    .nav__burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px 0; }
+    .nav__burger span { display: block; width: 24px; height: 1.5px; background: var(--charcoal); }
+    .nav--dark { background: rgba(26,26,24,0.95); box-shadow: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav--dark .nav__logo { color: var(--cream); }
+    .nav--dark .nav__links a { color: rgba(245,240,232,0.7); }
+    .nav--dark .nav__links a.active-link { color: var(--ocean-light); }
+    .nav--dark .nav__burger span { background: var(--cream); }
+    .mobile-menu {
+      position: fixed; inset: 0; background: var(--charcoal); z-index: 150;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .mobile-menu.open { opacity: 1; pointer-events: all; }
+    .mobile-menu__close { position: absolute; top: 2rem; right: 2rem; color: #fff; font-size: 1.5rem; background: none; border: none; cursor: pointer; }
+    .mobile-menu ul { display: flex; flex-direction: column; align-items: center; gap: 2rem; list-style: none; }
+    .mobile-menu a { font-family: var(--font-serif); font-size: 2.2rem; color: var(--cream); transition: color var(--transition); }
+    .mobile-menu a:hover { color: var(--ocean-light); }
+
+    .footer { background: var(--charcoal); padding: 4rem; display: block; border-top: 1px solid rgba(255,255,255,0.06); }
+    .footer__top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 2rem; }
+    .footer__logo { font-family: var(--font-serif); font-size: 1.6rem; color: var(--cream); font-weight: 300; margin-bottom: 0.75rem; }
+    .footer__tagline { font-family: var(--font-serif); font-style: italic; font-size: 0.9rem; color: rgba(245,240,232,0.35); line-height: 1.6; }
+    .footer__links, .footer__socials { display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer__links a, .footer__socials a { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,240,232,0.4); transition: color var(--transition); }
+    .footer__links a:hover, .footer__socials a:hover { color: var(--ocean-light); }
+    .footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .footer__bottom p { font-size: 0.72rem; color: rgba(245,240,232,0.25); letter-spacing: 0.08em; }
+    .footer__bottom p:first-child { font-size: 0.68rem; color: rgba(245,240,232,0.2); letter-spacing: 0.06em; }
+
+    @media (max-width: 1024px) {
+      .nav { padding: 0.9rem 2rem; }
+      .nav__links { display: none; }
+      .nav__burger { display: flex; }
+      .footer { padding: 3rem 2rem; text-align: left; }
+      .footer__top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .footer__left { grid-column: 1 / -1; }
+      .footer__bottom { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 640px) {
+      .nav { padding: 0.9rem 1.25rem; }
+    }
   </style>
 </head>
 <body>
 
-  <nav class="nav">
+  <nav class="nav nav--dark" id="nav">
     <a href="index.html" class="nav__logo">Joe Kerven</a>
-    <div class="nav__links">
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="writing.html">Writing</a>
-      <a href="ugc.html" class="active">Brand Work</a>
-      <a href="index.html#contact">Contact</a>
-    </div>
-    <a href="index.html" class="nav__back">← Back to site</a>
+    <ul class="nav__links">
+      <li><a href="index.html#selected-work">Work</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="index.html#journal">Journal</a></li>
+      <li><a href="writing.html">Writing</a></li>
+      <li><a href="ugc.html" class="active-link">Brand Work</a></li>
+      <li><a href="index.html#contact" class="nav__cta">Get In Touch</a></li>
+    </ul>
+    <button class="nav__burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu__close" id="menuClose" aria-label="Close menu">✕</button>
+    <ul>
+      <li><a href="index.html#selected-work" class="mobile-link">Work</a></li>
+      <li><a href="index.html#about" class="mobile-link">About</a></li>
+      <li><a href="services.html" class="mobile-link">Services</a></li>
+      <li><a href="index.html#journal" class="mobile-link">Journal</a></li>
+      <li><a href="writing.html" class="mobile-link">Writing</a></li>
+      <li><a href="ugc.html" class="mobile-link">Brand Work</a></li>
+      <li><a href="index.html#contact" class="mobile-link">Get In Touch</a></li>
+    </ul>
+  </div>
 
   <!-- HERO -->
   <div class="page-hero">
@@ -540,8 +615,29 @@
   </section>
 
   <footer class="footer">
-    <div class="footer__logo">Joe Kerven</div>
-    <a href="index.html" class="footer__back">← Back to main site</a>
+    <div class="footer__top">
+      <div class="footer__left">
+        <div class="footer__logo">Joe Kerven</div>
+        <p class="footer__tagline">"You'll never be younger than you are right now."</p>
+      </div>
+      <div class="footer__links">
+        <a href="index.html#about">About</a>
+        <a href="services.html">Services</a>
+        <a href="index.html#journal">Journal</a>
+        <a href="writing.html">Writing</a>
+        <a href="ugc.html">Brand Work</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="footer__socials">
+        <a href="https://www.tiktok.com/@joe_kerven" target="_blank">TikTok</a>
+        <a href="https://www.instagram.com/joekerven" target="_blank">Instagram</a>
+        <a href="mailto:heyjoekerven@gmail.com">Email</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Joe Kerven · BSc Conservation Biology & Ecology (1st) · PADI Rescue Diver · ISA Surf Instructor</p>
+      <p>Currently: Peru</p>
+    </div>
   </footer>
 
   <script async src="https://www.tiktok.com/embed.js"></script>
@@ -563,5 +659,18 @@
     }
   </script>
 
+<script>
+    // Mobile menu (same behaviour as the homepage and Services)
+    (function () {
+      var burger = document.getElementById('burger');
+      var menu = document.getElementById('mobileMenu');
+      var close = document.getElementById('menuClose');
+      if (!burger || !menu) return;
+      function shut() { menu.classList.remove('open'); document.body.style.overflow = ''; }
+      burger.addEventListener('click', function () { menu.classList.add('open'); document.body.style.overflow = 'hidden'; });
+      if (close) close.addEventListener('click', shut);
+      menu.querySelectorAll('.mobile-link').forEach(function (a) { a.addEventListener('click', shut); });
+    })();
+</script>
 </body>
 </html>
