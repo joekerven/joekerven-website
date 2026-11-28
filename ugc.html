@@ -93,6 +93,8 @@
     }
     .tiktok-item { display: flex; flex-direction: column; gap: 0.75rem; }
     .tiktok-item__embed { width: 100%; }
+    .tiktok-item, .tiktok-item__embed { min-width: 0; max-width: 100%; }
+    .tiktok-item__embed .instagram-media { min-width: 0 !important; max-width: 326px !important; }
     .tiktok-item__embed blockquote { margin: 0 auto !important; }
     .tiktok-item__label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,240,232,0.35); }
     .tiktok-item__views { font-family: var(--font-serif); font-size: 1.1rem; color: var(--ocean-light); }
@@ -215,7 +217,7 @@
       .footer { padding: 2rem; flex-direction: column; gap: 1rem; text-align: center; }
     }
     @media (max-width: 640px) {
-      .tiktok-grid { grid-template-columns: 1fr 1fr; }
+      .tiktok-grid { grid-template-columns: 1fr; justify-items: center; }
       .stats-grid { grid-template-columns: 1fr 1fr; }
       .page-hero__btns { flex-direction: column; align-items: flex-start; }
     }
@@ -260,15 +262,22 @@
       </div>
       <div class="tiktok-grid">
 
-        <!-- Jellyfish 213K -->
         <div class="tiktok-item">
           <div class="tiktok-item__embed">
             <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@joe_kerven/video/7528746243258846486" data-video-id="7528746243258846486" style="max-width:325px;min-width:325px;">
               <section></section>
             </blockquote>
           </div>
-          <span class="tiktok-item__views">Marine Wildlife · 213K views</span>
+          <span class="tiktok-item__views">Marine Wildlife · TikTok · 213K views</span>
           <span class="tiktok-item__label">Jellyfish · organic reach</span>
+        </div>
+
+        <div class="tiktok-item">
+          <div class="tiktok-item__embed">
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgOH_t4RuFA/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;margin:0 auto;max-width:326px;min-width:326px;width:100%;padding:0;"><a href="https://www.instagram.com/reel/DgOH_t4RuFA/" target="_blank" rel="noopener">Watch this reel on Instagram</a></blockquote>
+          </div>
+          <span class="tiktok-item__views">Travel · Instagram · 35.1K views</span>
+          <span class="tiktok-item__label">The world is too big to stay in one place</span>
         </div>
 
         <div class="tiktok-item">
@@ -277,28 +286,16 @@
               <section></section>
             </blockquote>
           </div>
-          <span class="tiktok-item__views">Surf Instruction</span>
+          <span class="tiktok-item__views">Surf Instruction · TikTok · 134K views</span>
           <span class="tiktok-item__label">Surf instructor lesson</span>
         </div>
 
         <div class="tiktok-item">
           <div class="tiktok-item__embed">
-            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@joe_kerven/video/7630393604296461590" data-video-id="7630393604296461590" style="max-width:325px;min-width:325px;">
-              <section></section>
-            </blockquote>
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DfKcwg3xhvT/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;margin:0 auto;max-width:326px;min-width:326px;width:100%;padding:0;"><a href="https://www.instagram.com/reel/DfKcwg3xhvT/" target="_blank" rel="noopener">Watch this reel on Instagram</a></blockquote>
           </div>
-          <span class="tiktok-item__views">Travel · New Zealand</span>
-          <span class="tiktok-item__label">Trending audio · NZ</span>
-        </div>
-
-        <div class="tiktok-item">
-          <div class="tiktok-item__embed">
-            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@joe_kerven/video/7629878277217209622" data-video-id="7629878277217209622" style="max-width:325px;min-width:325px;">
-              <section></section>
-            </blockquote>
-          </div>
-          <span class="tiktok-item__views">Ocean · New Zealand</span>
-          <span class="tiktok-item__label">Kayaking Abel Tasman, NZ</span>
+          <span class="tiktok-item__views">Brand Deal · Craghoppers</span>
+          <span class="tiktok-item__label">Living in the Amazon · Instagram</span>
         </div>
 
         <div class="tiktok-item">
@@ -313,12 +310,10 @@
 
         <div class="tiktok-item">
           <div class="tiktok-item__embed">
-            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@joe_kerven/video/7594878152825146647" data-video-id="7594878152825146647" style="max-width:325px;min-width:325px;">
-              <section></section>
-            </blockquote>
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DcY-ZtrROxB/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;margin:0 auto;max-width:326px;min-width:326px;width:100%;padding:0;"><a href="https://www.instagram.com/reel/DcY-ZtrROxB/" target="_blank" rel="noopener">Watch this reel on Instagram</a></blockquote>
           </div>
-          <span class="tiktok-item__views">Adventure · Skiing</span>
-          <span class="tiktok-item__label">Ski content</span>
+          <span class="tiktok-item__views">Collab · Craghoppers</span>
+          <span class="tiktok-item__label">A day in the life of a wildlife biologist · Instagram</span>
         </div>
 
         <div class="tiktok-item">
@@ -331,21 +326,21 @@
           <span class="tiktok-item__label">Content · outdoor gear</span>
         </div>
 
-
         <div class="tiktok-item">
           <div class="tiktok-item__embed">
-            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@joe_kerven/video/7573321277016935702" data-video-id="7573321277016935702" style="max-width:325px;min-width:325px;">
+            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@joe_kerven/video/7629878277217209622" data-video-id="7629878277217209622" style="max-width:325px;min-width:325px;">
               <section></section>
             </blockquote>
           </div>
-          <span class="tiktok-item__views">Ocean · Snorkelling</span>
-          <span class="tiktok-item__label">Underwater snorkelling · high engagement</span>
+          <span class="tiktok-item__views">Ocean · New Zealand</span>
+          <span class="tiktok-item__label">Kayaking Abel Tasman, NZ</span>
         </div>
 
       </div>
       <div class="videos-section__cta">
-        <a href="https://www.tiktok.com/@joe_kerven" target="_blank" class="btn btn--ocean">Watch More on TikTok →</a>
-        <span class="videos-section__cta-note">1,264 followers · 42.6K likes · growing</span>
+        <a href="https://www.instagram.com/joekerven" target="_blank" class="btn btn--ocean">Watch More on Instagram →</a>
+        <a href="https://www.tiktok.com/@joe_kerven" target="_blank" class="btn btn--ocean">TikTok →</a>
+        <span class="videos-section__cta-note">Instagram: 2,494 followers · TikTok: 1,264 followers, 42.6K likes</span>
       </div>
     </div>
   </section>
@@ -360,23 +355,23 @@
         <div class="stats-grid">
           <div class="stat-tile">
             <span class="stat-tile__num">213K</span>
-            <span class="stat-tile__label">Top video views</span>
+            <span class="stat-tile__label">Top TikTok views</span>
             <span class="stat-tile__sub">Compass jellyfish &middot; organic</span>
           </div>
           <div class="stat-tile">
             <span class="stat-tile__num">134K</span>
-            <span class="stat-tile__label">Second top video</span>
+            <span class="stat-tile__label">Second top TikTok</span>
             <span class="stat-tile__sub">Surf lesson &middot; organic</span>
           </div>
           <div class="stat-tile">
-            <span class="stat-tile__num">42.6K</span>
-            <span class="stat-tile__label">Total likes</span>
-            <span class="stat-tile__sub">Across all content</span>
+            <span class="stat-tile__num">112K</span>
+            <span class="stat-tile__label">Instagram views</span>
+            <span class="stat-tile__sub">Last 30 days &middot; 80% non-followers</span>
           </div>
           <div class="stat-tile">
-            <span class="stat-tile__num">High</span>
-            <span class="stat-tile__label">Engagement rate</span>
-            <span class="stat-tile__sub">Above platform average</span>
+            <span class="stat-tile__num">35K</span>
+            <span class="stat-tile__label">Top Instagram reel</span>
+            <span class="stat-tile__sub">Travel reel &middot; Nov 2026</span>
           </div>
         </div>
       </div>
@@ -550,6 +545,7 @@
   </footer>
 
   <script async src="https://www.tiktok.com/embed.js"></script>
+  <script async src="https://www.instagram.com/embed.js"></script>
   <script>
     const form = document.getElementById('ugcForm');
     if (form) {

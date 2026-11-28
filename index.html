@@ -292,6 +292,8 @@ input, select, textarea { font-family: var(--font-sans); }
 }
 .ugc-item--large { grid-column: span 2; }
 .ugc-item__embed { width: 100%; }
+.ugc-item, .ugc-item__embed { min-width: 0; max-width: 100%; }
+.ugc-item__embed .instagram-media { min-width: 0 !important; max-width: 326px !important; }
 .ugc-item__embed blockquote { margin: 0 auto !important; }
 .ugc-item__placeholder { width: 100%; aspect-ratio: 9/16; border-radius: 2px; }
 .ugc-item__placeholder .play-btn {
@@ -519,7 +521,8 @@ input, select, textarea { font-family: var(--font-sans); }
   .journal__newsletter { padding: 2.5rem 2rem; }
   .journal__newsletter-inner { flex-direction: column; align-items: flex-start; }
   .newsletter-form { width: 100%; }
-  .newsletter-form input { flex: 1; width: auto; }
+  .newsletter-form input { flex: 1; width: auto; min-width: 0; }
+  .newsletter-form .btn { flex-shrink: 0; padding-left: 1.25rem; padding-right: 1.25rem; }
   .work { padding: 5rem 2rem; }
   .work__cards { grid-template-columns: 1fr; }
   .contact { grid-template-columns: 1fr; }
@@ -751,12 +754,16 @@ input, select, textarea { font-family: var(--font-sans); }
   <div class="stats-strip">
     <div class="stats-strip__inner">
       <div class="strip-stat">
-        <span class="strip-stat__num">213K</span>
-        <span class="strip-stat__label">Top video views</span>
+        <span class="strip-stat__num">112K</span>
+        <span class="strip-stat__label">Instagram views in a month</span>
       </div>
       <div class="strip-stat">
-        <span class="strip-stat__num">42.6K</span>
-        <span class="strip-stat__label">TikTok likes</span>
+        <span class="strip-stat__num">35K</span>
+        <span class="strip-stat__label">Top Instagram reel</span>
+      </div>
+      <div class="strip-stat">
+        <span class="strip-stat__num">213K</span>
+        <span class="strip-stat__label">Top TikTok views</span>
       </div>
       <div class="strip-stat">
         <span class="strip-stat__num">1st</span>
@@ -765,10 +772,6 @@ input, select, textarea { font-family: var(--font-sans); }
       <div class="strip-stat">
         <span class="strip-stat__num">5+</span>
         <span class="strip-stat__label">Yrs outdoor instruction</span>
-      </div>
-      <div class="strip-stat">
-        <span class="strip-stat__num">4</span>
-        <span class="strip-stat__label">Brand collaborations</span>
       </div>
       <div class="strip-stat">
         <span class="strip-stat__num">∞</span>
@@ -794,53 +797,45 @@ input, select, textarea { font-family: var(--font-sans); }
           </blockquote>
         </div>
         <div class="ugc-item__info">
-          <span class="ugc-tag">Marine Wildlife · 213K views</span>
+          <span class="ugc-tag">Marine Wildlife · TikTok · 213K views</span>
           <p>Filming some of the UK's only dangerous jellyfish.</p>
         </div>
       </div>
 
-      <!-- Surf lesson -->
       <div class="ugc-item">
         <div class="ugc-item__embed">
-          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@joe_kerven/video/7589291982812564739" data-video-id="7589291982812564739" style="max-width:325px;min-width:325px;">
-            <section></section>
-          </blockquote>
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DfFq46Yx5VL/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;margin:0 auto;max-width:326px;min-width:326px;width:100%;padding:0;"><a href="https://www.instagram.com/reel/DfFq46Yx5VL/" target="_blank" rel="noopener">Watch this reel on Instagram</a></blockquote>
         </div>
         <div class="ugc-item__info">
-          <span class="ugc-tag">Surf Instruction</span>
-          <p>Surf instructor lesson on the Atlantic coast.</p>
+          <span class="ugc-tag">Amazon Wildlife · Instagram</span>
+          <p>The biggest fish in South America. Meet the arapaima, and why it matters for conservation.</p>
         </div>
       </div>
 
-      <!-- Kahu Kayaks brand deal -->
       <div class="ugc-item">
         <div class="ugc-item__embed">
-          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@joe_kerven/video/7629878277217209622" data-video-id="7629878277217209622" style="max-width:325px;min-width:325px;">
-            <section></section>
-          </blockquote>
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dej8QKCiz3I/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;margin:0 auto;max-width:326px;min-width:326px;width:100%;padding:0;"><a href="https://www.instagram.com/reel/Dej8QKCiz3I/" target="_blank" rel="noopener">Watch this reel on Instagram</a></blockquote>
         </div>
         <div class="ugc-item__info">
-          <span class="ugc-tag">Ocean · New Zealand</span>
-          <p>Kayaking the Abel Tasman, New Zealand.</p>
+          <span class="ugc-tag">Conservation · Instagram</span>
+          <p>The goal was never to conquer nature. It was to protect it.</p>
         </div>
       </div>
 
-      <!-- Red Equipment brand deal -->
       <div class="ugc-item">
         <div class="ugc-item__embed">
-          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@joe_kerven/video/7588540532071075094" data-video-id="7588540532071075094" style="max-width:325px;min-width:325px;">
-            <section></section>
-          </blockquote>
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dejfd_XCiVk/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;margin:0 auto;max-width:326px;min-width:326px;width:100%;padding:0;"><a href="https://www.instagram.com/reel/Dejfd_XCiVk/" target="_blank" rel="noopener">Watch this reel on Instagram</a></blockquote>
         </div>
         <div class="ugc-item__info">
-          <span class="ugc-tag">Brand Deal · Red Equipment</span>
-          <p>Kit review for Red Equipment. Outdoor gear I actually put to the test.</p>
+          <span class="ugc-tag">Amazon Wildlife · Instagram</span>
+          <p>The smallest frog I've ever found. The Amazon is full of surprises.</p>
         </div>
       </div>
 
     </div>
     <div class="content-section__cta">
-      <a href="https://www.tiktok.com/@joe_kerven" target="_blank" class="btn btn--dark">Watch More on TikTok →</a>
+      <a href="https://www.instagram.com/joekerven" target="_blank" class="btn btn--dark">Watch More on Instagram →</a>
+      <a href="https://www.tiktok.com/@joe_kerven" target="_blank" class="btn btn--dark">TikTok →</a>
       <a href="ugc.html" class="btn btn--sage">See Brand Work →</a>
     </div>
   </section>
@@ -1234,5 +1229,6 @@ if (newsletterBtn) {
 
 </script>
   <script async src="https://www.tiktok.com/embed.js"></script>
+  <script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
