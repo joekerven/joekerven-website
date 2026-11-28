@@ -653,6 +653,51 @@ input, select, textarea { font-family: var(--font-sans); }
   .journal__substack-feature { padding: 3.5rem 2rem; }
 }
 
+
+/* ===== REFINEMENT: intro, selected work, calmer cards ===== */
+.intro { background: var(--cream); padding: 8rem 4rem 6rem; }
+.intro__inner { max-width: 860px; margin: 0 auto; }
+.intro__lead { font-family: var(--font-serif); font-size: clamp(1.7rem, 3.2vw, 2.6rem); font-weight: 300; line-height: 1.3; color: var(--charcoal); margin: 1rem 0 2rem; text-wrap: balance; }
+.intro__body { font-size: 1.02rem; line-height: 1.9; color: var(--charcoal-mid); font-weight: 300; max-width: 640px; }
+
+.selected { background: var(--cream); padding: 2rem 4rem 8rem; }
+.selected__header { max-width: var(--max); margin: 0 auto 3.5rem; }
+.selected__grid { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4rem 3rem; }
+.project { display: flex; flex-direction: column; min-width: 0; }
+.project__media { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--cream-dark); border-radius: 2px; }
+.project__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s ease; }
+.project:hover .project__media img { transform: scale(1.03); }
+.project__type-tile { width: 100%; height: 100%; background: var(--charcoal); color: var(--cream); display: flex; flex-direction: column; justify-content: space-between; padding: 2.5rem; }
+.project__type-tile span { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ocean-light); }
+.project__type-tile p { font-family: var(--font-serif); font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 300; line-height: 1.2; }
+.project__type-tile em { color: var(--ocean-pale); }
+.project__body { padding-top: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.project__tag { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ocean); }
+.project__title { font-family: var(--font-serif); font-size: 1.65rem; font-weight: 400; line-height: 1.2; }
+.project__title a { color: inherit; text-decoration: none; }
+.project__desc { font-size: 0.92rem; line-height: 1.8; color: var(--charcoal-mid); font-weight: 300; max-width: 52ch; }
+.project__role { font-size: 0.85rem; color: var(--charcoal); }
+.project__role span { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sand); margin-right: 0.5rem; }
+.project__link { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ocean); text-decoration: none; margin-top: 0.4rem; }
+.project__link:hover { color: var(--charcoal); }
+.selected__more { max-width: var(--max); margin: 4rem auto 0; display: flex; gap: 2rem; }
+
+.work__cards--two { grid-template-columns: repeat(2, 1fr); }
+.work__cards--two .work-card__img { height: auto; aspect-ratio: 3 / 2; }
+.work__cards--two .work-card__content p { margin-bottom: 1.25rem; }
+.work__also { margin-top: 2.5rem; font-size: 0.92rem; color: var(--charcoal-mid); font-weight: 300; }
+.work__also a { color: var(--ocean); text-decoration: none; margin-left: 0.25rem; }
+.journal__more { margin-top: 2.5rem; font-size: 0.9rem; color: var(--sand); }
+
+@media (max-width: 1024px) {
+  .intro { padding: 6rem 2rem 4rem; }
+  .selected { padding: 1rem 2rem 5rem; }
+  .selected__grid { gap: 3rem 2rem; }
+}
+@media (max-width: 700px) {
+  .selected__grid, .work__cards--two { grid-template-columns: 1fr; }
+  .project__type-tile { padding: 1.75rem; }
+}
 </style>
 </head>
 <body>
@@ -661,7 +706,8 @@ input, select, textarea { font-family: var(--font-sans); }
   <nav class="nav" id="nav">
     <div class="nav__logo">Joe Kerven</div>
     <ul class="nav__links">
-      <li><a href="#about">About</a></li>
+      <li><a href="#selected-work">Work</a></li>
+        <li><a href="#about">About</a></li>
       <li><a href="services.html">Services</a></li>
       <li><a href="#journal">Journal</a></li>
       <li><a href="writing.html">Writing</a></li>
@@ -677,6 +723,7 @@ input, select, textarea { font-family: var(--font-sans); }
   <div class="mobile-menu" id="mobileMenu">
     <button class="mobile-menu__close" id="menuClose">✕</button>
     <ul>
+      <li><a href="#selected-work" class="mobile-link">Work</a></li>
       <li><a href="#about" class="mobile-link">About</a></li>
       <li><a href="services.html" class="mobile-link">Services</a></li>
       <li><a href="#journal" class="mobile-link">Journal</a></li>
@@ -723,6 +770,98 @@ input, select, textarea { font-family: var(--font-sans); }
     </div>
   </section>
 
+  <!-- WHAT I DO -->
+  <section class="intro" id="what-i-do">
+    <div class="intro__inner">
+      <p class="section-eyebrow">What I Do</p>
+      <p class="intro__lead">I help conservation organisations, scientists and environmental startups turn complex science and important work into stories people actually care about.</p>
+      <p class="intro__body">I'm a conservation scientist, writer and storyteller, with a First Class degree in Conservation Biology &amp; Ecology and fieldwork on shark nurseries, coral reefs, seagrass meadows and wildlife rescue. I research properly, write clearly and get out into the field to meet the people doing the work.</p>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section class="selected" id="selected-work">
+    <div class="selected__header">
+      <p class="section-eyebrow">Selected Work</p>
+      <h2 class="section-title">Science, <em>told well</em></h2>
+    </div>
+    <div class="selected__grid">
+      <article class="project">
+        <a href="https://joekerven.substack.com/p/684-fins-one-lab-and-a-species-running" target="_blank" rel="noopener" class="project__media"><div class="project__type-tile"><span>The Tide Line</span><p>684 fins.<br/>One lab.<br/><em>A species running out of time.</em></p></div></a>
+        <div class="project__body">
+          <span class="project__tag">Investigative writing · Independent</span>
+          <h3 class="project__title"><a href="https://joekerven.substack.com/p/684-fins-one-lab-and-a-species-running" target="_blank" rel="noopener">684 Fins, One Lab, and a Species Running Out of Time</a></h3>
+          <p class="project__desc">On DNA, deception, and what's really for sale in Singapore's shark fin markets.</p>
+          <p class="project__role"><span>My role</span> Research and writing</p>
+          <a href="https://joekerven.substack.com/p/684-fins-one-lab-and-a-species-running" target="_blank" rel="noopener" class="project__link">Read on The Tide Line →</a>
+        </div>
+      </article>
+      <article class="project">
+        <a href="https://www.instagram.com/reel/DcY-ZtrROxB/" target="_blank" rel="noopener" class="project__media"><img src="photo_amazon.jpg" alt="Sunrise over the Amazon rainforest" loading="lazy" /></a>
+        <div class="project__body">
+          <span class="project__tag">Brand collaboration · Craghoppers</span>
+          <h3 class="project__title"><a href="https://www.instagram.com/reel/DcY-ZtrROxB/" target="_blank" rel="noopener">A day in the life of a wildlife biologist in the Amazon</a></h3>
+          <p class="project__desc">Short-form video and photography of Craghoppers field gear at a wildlife rescue centre in the Amazon. Reposted by Craghoppers, who came back for a second collaboration.</p>
+          <p class="project__role"><span>My role</span> Concept, filming, on camera and editing</p>
+          <a href="https://www.instagram.com/reel/DcY-ZtrROxB/" target="_blank" rel="noopener" class="project__link">Watch on Instagram →</a>
+        </div>
+      </article>
+      <article class="project">
+        <a href="https://www.tiktok.com/@joe_kerven/video/7528746243258846486" target="_blank" rel="noopener" class="project__media"><img src="https://res.cloudinary.com/daw9qytcn/image/upload/f_auto,q_auto,w_1000/v1780498205/photo_seaSnake.jpg.jpg" alt="A sea snake swimming over a coral reef" loading="lazy" /></a>
+        <div class="project__body">
+          <span class="project__tag">Wildlife film · Independent</span>
+          <h3 class="project__title"><a href="https://www.tiktok.com/@joe_kerven/video/7528746243258846486" target="_blank" rel="noopener">Filming the UK's dangerous jellyfish</a></h3>
+          <p class="project__desc">Filming some of the UK's only dangerous jellyfish. 213K views on TikTok, all organic.</p>
+          <p class="project__role"><span>My role</span> Filming, on camera and editing</p>
+          <a href="https://www.tiktok.com/@joe_kerven/video/7528746243258846486" target="_blank" rel="noopener" class="project__link">Watch on TikTok →</a>
+        </div>
+      </article>
+      <article class="project">
+        <a href="https://www.instagram.com/reel/DfFq46Yx5VL/" target="_blank" rel="noopener" class="project__media"><img src="photo_palmtree.jpg.jpg" alt="Joe looking up at a palm tree in the forest" loading="lazy" /></a>
+        <div class="project__body">
+          <span class="project__tag">Science communication · Independent</span>
+          <h3 class="project__title"><a href="https://www.instagram.com/reel/DfFq46Yx5VL/" target="_blank" rel="noopener">The biggest fish in South America</a></h3>
+          <p class="project__desc">The arapaima: its remarkable ecology, and what it means for conservation in the Amazon.</p>
+          <p class="project__role"><span>My role</span> Research, scripting and on camera</p>
+          <a href="https://www.instagram.com/reel/DfFq46Yx5VL/" target="_blank" rel="noopener" class="project__link">Watch on Instagram →</a>
+        </div>
+      </article>
+    </div>
+    <div class="selected__more">
+      <a href="ugc.html" class="journal-link">Brand work →</a>
+      <a href="writing.html" class="journal-link">Writing →</a>
+    </div>
+  </section>
+
+  <!-- WORK WITH ME -->
+  <section class="work" id="work">
+    <div class="work__header">
+      <p class="section-eyebrow">How We Can Work Together</p>
+      <p class="work__intro">Two ways I work with conservation organisations, researchers and environmental startups.</p>
+    </div>
+    <div class="work__cards work__cards--two">
+      <div class="work-card">
+        <div class="work-card__img"><img src="https://res.cloudinary.com/daw9qytcn/image/upload/f_auto,q_auto,w_1000/v1780498205/photo_roys_peak.jpg.jpg" alt="Joe Kerven on a mountain ridge" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+        <div class="work-card__content">
+          <span class="work-card__num">01</span>
+          <h3>Conservation Storytelling Partnerships</h3>
+          <p>Ongoing support to research, develop and share your stories. Usually a monthly partnership, shaped around what you need: strategy, articles, interviews and regular content.</p>
+          <a href="services.html#partnerships" class="project__link">How partnerships work →</a>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-card__img"><img src="photo_stives.jpg" alt="Joe Kerven filming on the coast at St Ives" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+        <div class="work-card__content">
+          <span class="work-card__num">02</span>
+          <h3>Field Storytelling</h3>
+          <p>I visit your project, meet the people doing the work and bring their story back: on-location reporting, interviews and presenter-led content, with experienced filmmakers and editors where a project needs them.</p>
+          <a href="services.html#field" class="project__link">How field stories work →</a>
+        </div>
+      </div>
+    </div>
+    <p class="work__also">I also work with outdoor brands that share these values. <a href="ugc.html">See brand work →</a></p>
+  </section>
+
   <!-- ABOUT -->
   <section class="about" id="about">
     <div class="about__img-col">
@@ -734,154 +873,18 @@ input, select, textarea { font-family: var(--font-sans); }
     </div>
     <div class="about__text-col">
       <h2 class="section-title">Marine scientist.<br/><em>Surf instructor.</em><br/>Poet. Adventurer.</h2>
-      <p class="about__body">I graduated with a First Class degree in Conservation Biology & Ecology from the University of Exeter. I've helped establish Indonesia's first shark nursery, restored coral reefs in the Gili Islands, surveyed seagrass meadows in Croatia, and filmed some of the UK's rarest marine wildlife. One video hit 213K views.</p>
+      <p class="about__body">I graduated with a First Class degree in Conservation Biology & Ecology from the University of Exeter. I've helped establish Indonesia's first shark nursery, restored coral reefs in the Gili Islands, surveyed seagrass meadows in Croatia, and filmed some of the UK's rarest marine wildlife.</p>
       <p class="about__body">I've been a Head Surf Instructor in Cornwall for five years, a ski instructor in the Canadian Rockies, and I spent last summer living in a van on the coast. Right now I'm working as a Wildlife Biologist in the Peruvian Amazon, supporting wildlife rehabilitation and turning field conservation into stories for wider audiences. The wild leads. I follow.</p>
       <p class="about__body">I also write. Copy, captions, and poetry that makes a reader live the moment. Scientist. Storyteller. Somewhere in the ocean. This is the home base.</p>
       <div class="about__tags">
         <span>BSc First Class Honours</span>
         <span>PADI Rescue Diver</span>
         <span>ISA Surf Instructor</span>
-        <span>CSIA Ski Instructor</span>
         <span>Marine Ecologist</span>
-        <span>Shark Conservationist</span>
-        <span>Poet & Writer</span>
-      </div>
-      <a href="#contact" class="btn btn--dark">Say Hello →</a>
-    </div>
-  </section>
-
-  <!-- JOURNEY / STATS STRIP -->
-  <div class="stats-strip">
-    <div class="stats-strip__inner">
-      <div class="strip-stat">
-        <span class="strip-stat__num">112K</span>
-        <span class="strip-stat__label">Instagram views in a month</span>
-      </div>
-      <div class="strip-stat">
-        <span class="strip-stat__num">35K</span>
-        <span class="strip-stat__label">Top Instagram reel</span>
-      </div>
-      <div class="strip-stat">
-        <span class="strip-stat__num">213K</span>
-        <span class="strip-stat__label">Top TikTok views</span>
-      </div>
-      <div class="strip-stat">
-        <span class="strip-stat__num">1st</span>
-        <span class="strip-stat__label">Conservation Biology & Ecology</span>
-      </div>
-      <div class="strip-stat">
-        <span class="strip-stat__num">5+</span>
-        <span class="strip-stat__label">Yrs outdoor instruction</span>
-      </div>
-      <div class="strip-stat">
-        <span class="strip-stat__num">∞</span>
-        <span class="strip-stat__label">Good reasons to go</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- CONTENT / UGC -->
-  <section class="content-section" id="content">
-    <div class="content-section__header">
-      <p class="section-eyebrow">Stories From The Field</p>
-      <h2 class="section-title">Stories from the field,<br/><em>shot where the wild actually is</em></h2>
-      <p class="content-section__sub">I have worked in some remarkable places. Oceans, rainforests, mountains. That changes how you view the world. It leaves you raw and open and unafraid to speak the truth.</p>
-    </div>
-    <div class="ugc-grid">
-
-      <!-- Jellyfish 213K: featured large -->
-      <div class="ugc-item ugc-item--large">
-        <div class="ugc-item__embed">
-          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@joe_kerven/video/7528746243258846486" data-video-id="7528746243258846486" style="max-width:325px;min-width:325px;">
-            <section></section>
-          </blockquote>
-        </div>
-        <div class="ugc-item__info">
-          <span class="ugc-tag">Marine Wildlife · TikTok · 213K views</span>
-          <p>Filming some of the UK's only dangerous jellyfish.</p>
-        </div>
-      </div>
-
-      <div class="ugc-item">
-        <div class="ugc-item__embed">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DfFq46Yx5VL/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;margin:0 auto;max-width:326px;min-width:326px;width:100%;padding:0;"><a href="https://www.instagram.com/reel/DfFq46Yx5VL/" target="_blank" rel="noopener">Watch this reel on Instagram</a></blockquote>
-        </div>
-        <div class="ugc-item__info">
-          <span class="ugc-tag">Amazon Wildlife · Instagram</span>
-          <p>The biggest fish in South America. Meet the arapaima, and why it matters for conservation.</p>
-        </div>
-      </div>
-
-      <div class="ugc-item">
-        <div class="ugc-item__embed">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dej8QKCiz3I/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;margin:0 auto;max-width:326px;min-width:326px;width:100%;padding:0;"><a href="https://www.instagram.com/reel/Dej8QKCiz3I/" target="_blank" rel="noopener">Watch this reel on Instagram</a></blockquote>
-        </div>
-        <div class="ugc-item__info">
-          <span class="ugc-tag">Conservation · Instagram</span>
-          <p>The goal was never to conquer nature. It was to protect it.</p>
-        </div>
-      </div>
-
-      <div class="ugc-item">
-        <div class="ugc-item__embed">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dejfd_XCiVk/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;margin:0 auto;max-width:326px;min-width:326px;width:100%;padding:0;"><a href="https://www.instagram.com/reel/Dejfd_XCiVk/" target="_blank" rel="noopener">Watch this reel on Instagram</a></blockquote>
-        </div>
-        <div class="ugc-item__info">
-          <span class="ugc-tag">Amazon Wildlife · Instagram</span>
-          <p>The smallest frog I've ever found. The Amazon is full of surprises.</p>
-        </div>
-      </div>
-
-    </div>
-    <div class="content-section__cta">
-      <a href="https://www.instagram.com/joekerven" target="_blank" class="btn btn--dark">Watch More on Instagram →</a>
-      <a href="https://www.tiktok.com/@joe_kerven" target="_blank" class="btn btn--dark">TikTok →</a>
-      <a href="ugc.html" class="btn btn--sage">See Brand Work →</a>
-    </div>
-  </section>
-
-  <!-- WRITING -->
-  <section class="writing-section" id="writing">
-    <div class="writing-section__inner">
-      <div class="writing-section__left">
-        <p class="section-eyebrow">Writing</p>
-        <h2 class="section-title">Words that make<br/><em>people feel.</em></h2>
-        <p class="writing-intro">I write across conservation journalism, field storytelling, brand copy, and personal essays and poetry. My work turns real science and wild places into stories people actually feel, and act on.</p>
-        <p class="writing-intro">My science background means I research properly. My life in the ocean means I write from the inside out. My surf instructor years mean I know how to get through to people.</p>
-        <a href="#work" class="btn btn--dark">Hire Me To Write →</a>
-      </div>
-      <div class="writing-section__right">
-        <div class="writing-tabs">
-          <div class="writing-tabs__nav">
-            <button class="tab-btn tab-btn--active" data-tab="poetry">Poetry</button>
-            <button class="tab-btn" data-tab="copy">Featured Writing</button>
-          </div>
-          <div class="tab-content tab-content--active" id="tab-poetry">
-            <div class="poem-card">
-              <p class="poem-text">The future isn't fixed in stone.<br/>It simply hasn't been written yet.<br/><br/>What changes your future<br/>is what you do now.<br/><br/>Make yourself magnificent<br/>in every tiny thing you do.<br/><br/>Shower with gusto.<br/>Spread your butter with elegance.<br/><br/>Dance in that kitchen<br/>with such ferocity<br/>the house threatens<br/>to dance right alongside you.<br/><br/>Keep your eyes on the stars, fool.<br/>You're shining too bright<br/>to be dimmed by clouds.<br/><br/><em>Be incandescent.</em></p>
-            </div>
-            <a href="writing.html" class="writing-link">Read all poetry →</a>
-          </div>
-          <div class="tab-content" id="tab-copy">
-            <div class="copy-samples">
-              <div class="copy-card">
-                <span class="copy-tag">Science storytelling</span>
-                <h4>Deep Sea Drama: Octopus Combat Tactics</h4>
-                <p>Like a leviathan she burst from her den. The gloomy octopus, caught throwing debris in targeted, startlingly well-planned ways. The first behaviour of its kind ever recorded.</p>
-                <a href="https://joekerven.substack.com/p/deep-sea-drama-octopus-combat-tactics" target="_blank" rel="noopener" class="writing-link">Read on Substack →</a>
-              </div>
-              <div class="copy-card">
-                <span class="copy-tag">Ocean & hope</span>
-                <h4>Why Jackapoodles Might Save Our Oceans</h4>
-                <p>Coral reefs are warzones, but there's hope in the strangest place: selective breeding. On Attenborough's Ocean, bleaching, overfishing, and a personal plea for the sea.</p>
-                <a href="https://joekerven.substack.com/p/why-jackapoodles-might-save-our-oceans" target="_blank" rel="noopener" class="writing-link">Read on Substack →</a>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
+
 
   <!-- JOURNAL -->
   <section class="journal" id="journal">
@@ -892,7 +895,7 @@ input, select, textarea { font-family: var(--font-sans); }
     </div>
     <div class="journal__grid">
       <article class="journal-card journal-card--featured">
-        <div class="journal-card__img"><img src="photo_amazon.jpg" alt="Joe watching sunrise over the Amazon rainforest" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+        <div class="journal-card__img"><img src="photo_alps.jpg.jpg" alt="Walking through a meadow below the Dolomites" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
         <div class="journal-card__content">
           <span class="journal-tag">Poetry</span>
           <h3>"Be Incandescent"</h3>
@@ -901,12 +904,12 @@ input, select, textarea { font-family: var(--font-sans); }
         </div>
       </article>
       <article class="journal-card">
-        <div class="journal-card__img"><img src="https://res.cloudinary.com/daw9qytcn/image/upload/f_auto,q_auto,w_1000/v1780498205/photo_seaSnake.jpg.jpg" alt="Ocean" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+        <div class="journal-card__img"><img src="photo_milford.jpg.jpg" alt="Milford Sound under cloud" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
         <div class="journal-card__content">
-          <span class="journal-tag">Ocean</span>
-          <h3>What the jellyfish taught me about going viral</h3>
-          <p>213,000 people watched me swim with dangerous jellyfish. Here's what I learned about authentic content, and about the ocean.</p>
-          <a href="#" class="journal-link">Coming soon →</a>
+          <span class="journal-tag">Science Storytelling</span>
+          <h3>Deep Sea Drama: Octopus Combat Tactics</h3>
+          <p>Like a leviathan she burst from her den. The gloomy octopus, caught throwing debris in targeted, startlingly well-planned ways.</p>
+          <a href="https://joekerven.substack.com/p/deep-sea-drama-octopus-combat-tactics" target="_blank" rel="noopener" class="journal-link">Read →</a>
         </div>
       </article>
       <article class="journal-card">
@@ -915,21 +918,11 @@ input, select, textarea { font-family: var(--font-sans); }
           <span class="journal-tag">Personal Essay</span>
           <h3>Adrift</h3>
           <p>On finishing university, drowning in everyone else's advice, and the moment you decide to take the reins back.</p>
-          <a href="https://joekerven.substack.com/p/adrift" class="journal-link">Read →</a>
+          <a href="https://joekerven.substack.com/p/adrift" target="_blank" rel="noopener" class="journal-link">Read →</a>
         </div>
       </article>
     </div>
-
-    <!-- FEATURED SUBSTACK POST -->
-    <div class="journal__substack-feature">
-      <div class="journal__substack-feature__content">
-        <span class="journal__substack-feature__label">Latest from The Tide Line</span>
-        <h2 class="journal__substack-feature__title">684 Fins, One Lab, and a Species Running Out of Time</h2>
-        <p class="journal__substack-feature__sub">On DNA, deception, and what's really for sale in Singapore's shark fin markets.</p>
-        <span class="journal__substack-feature__source"><em>The Tide Line &middot; joekerven.substack.com</em></span>
-        <a href="https://joekerven.substack.com/p/684-fins-one-lab-and-a-species-running" class="btn btn--outline-light">Read on Substack →</a>
-      </div>
-    </div>
+    <p class="journal__more"><a href="https://joekerven.substack.com" target="_blank" rel="noopener" class="journal-link">All writing on The Tide Line →</a> &nbsp;·&nbsp; <a href="writing.html" class="journal-link">Poetry &amp; essays →</a></p>
 
     <div class="journal__newsletter">
       <div class="journal__newsletter-inner">
@@ -940,67 +933,6 @@ input, select, textarea { font-family: var(--font-sans); }
         <div class="newsletter-form">
           <input type="email" placeholder="your@email.com" />
           <button class="btn btn--light">Subscribe</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WORK WITH ME -->
-  <section class="work" id="work">
-    <div class="work__header">
-      <p class="section-eyebrow">Work With Me</p>
-      <h2 class="section-title">Let's tell a story<br/><em>worth telling</em></h2>
-      <p class="work__intro">I help conservation organisations, research projects and ocean-positive startups turn complex science and important work into stories people actually care about.</p>
-    </div>
-    <div class="work__cards">
-      <div class="work-card">
-        <div class="work-card__img"><img src="https://res.cloudinary.com/daw9qytcn/image/upload/f_auto,q_auto,w_1000/v1780498205/photo_roys_peak.jpg.jpg" alt="Joe Kerven on a mountain ridge" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
-        <div class="work-card__content">
-          <span class="work-card__num">01</span>
-          <h3>Conservation Storytelling Partnerships</h3>
-          <p>Ongoing storytelling support for conservation projects, research organisations and environmental startups. Usually a monthly partnership, shaped around what you need.</p>
-          <ul>
-            <li>Storytelling strategy & editorial planning</li>
-            <li>Articles & science communication</li>
-            <li>Interviews & project features</li>
-            <li>Social media storytelling</li>
-            <li>Short-form videos & scripts</li>
-          </ul>
-          <p class="work-card__cred">Written by a First Class BSc graduate, surf instructor & ocean professional</p>
-          <a href="services.html#partnerships" class="btn btn--sage">Find Out More →</a>
-        </div>
-      </div>
-      <div class="work-card">
-        <div class="work-card__img"><img src="photo_stives.jpg" alt="Joe Kerven filming on the coast at St Ives" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
-        <div class="work-card__content">
-          <span class="work-card__num">02</span>
-          <h3>Field Storytelling & Documentary</h3>
-          <p>I travel to your project, meet the people doing the work and bring audiences into their world. Every trip is scoped and quoted individually.</p>
-          <ul>
-            <li>Presenter-led documentary-style films</li>
-            <li>Interviews & conservation project films</li>
-            <li>On-location photography & short-form content</li>
-            <li>Written field stories</li>
-            <li>A full set of content from one trip</li>
-          </ul>
-          <p class="work-card__cred">Filmed by a PADI certified scientific diver & First-Class Conservation Biology & Ecology graduate</p>
-          <a href="services.html#field" class="btn btn--sage">Find Out More →</a>
-        </div>
-      </div>
-      <div class="work-card">
-        <div class="work-card__img"><img src="photo_dolomites.jpg" alt="Brand collaborations" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
-        <div class="work-card__content">
-          <span class="work-card__num">03</span>
-          <h3>Brand Collaborations</h3>
-          <p>Long-term work with brands that live in the same world I do. Ocean conservation, outdoor adventure, sustainable travel, surf culture. If that sounds like you, let's talk.</p>
-          <ul>
-            <li>Ambassador partnerships</li>
-            <li>Campaign creation</li>
-            <li>Underwater & ocean filming</li>
-            <li>Surf, dive & outdoor gear</li>
-          </ul>
-          <p class="work-card__cred">CSIA Level 1 Ski Instructor · 6+ countries lived & worked · conservation researcher</p>
-          <a href="ugc.html" class="btn btn--sage">See Brand Work →</a>
         </div>
       </div>
     </div>
@@ -1228,7 +1160,5 @@ if (newsletterBtn) {
 }
 
 </script>
-  <script async src="https://www.tiktok.com/embed.js"></script>
-  <script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
