@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Joe Kerven is a marine scientist, content creator and storyteller, copywriter and poet. First Class Conservation Biology graduate, PADI Rescue Diver, surf instructor. Based wherever the ocean takes him." />
+    <meta name="description" content="Joe Kerven is a marine scientist, conservation storyteller, writer and filmmaker. He helps conservation organisations, research projects and ocean-positive startups turn complex science and important work into stories people care about." />
   <meta name="keywords" content="Joe Kerven, content creator, marine scientist, ocean content creator, copywriter, surf instructor, conservation biology" />
   <meta name="author" content="Joe Kerven" />
-  <meta property="og:title" content="Joe Kerven | Marine Scientist, Ocean Creator & Writer" />
+  <meta property="og:title" content="Joe Kerven | Marine Scientist, Conservation Storyteller & Writer" />
   <meta property="og:description" content="Joe Kerven is a marine scientist, content creator and storyteller, copywriter and poet. First Class Conservation Biology graduate, PADI Rescue Diver, surf instructor. Based wherever the ocean takes him." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://joekerven.com/" />
   <meta property="og:image" content="https://res.cloudinary.com/daw9qytcn/image/upload/w_1200,h_630,c_fill,g_auto,f_auto,q_auto/v1780498203/photo_joe_philippines.jpg.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Joe Kerven | Marine Scientist, Ocean Creator & Writer" />
+  <meta name="twitter:title" content="Joe Kerven | Marine Scientist, Conservation Storyteller & Writer" />
   <meta name="twitter:description" content="Joe Kerven is a marine scientist, content creator and storyteller, copywriter and poet. First Class Conservation Biology graduate, PADI Rescue Diver, surf instructor. Based wherever the ocean takes him." />
   <meta name="twitter:image" content="https://res.cloudinary.com/daw9qytcn/image/upload/w_1200,h_630,c_fill,g_auto,f_auto,q_auto/v1780498203/photo_joe_philippines.jpg.jpg" />
-  <title>Joe Kerven | Marine Scientist, Ocean Creator & Writer</title>
+  <title>Joe Kerven | Marine Scientist, Conservation Storyteller & Writer</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <script type="application/ld+json">
   {
@@ -24,7 +24,7 @@
     "name": "Joe Kerven",
     "url": "https://joekerven.com",
     "image": "https://res.cloudinary.com/daw9qytcn/image/upload/w_1200,h_630,c_fill,g_auto,f_auto,q_auto/v1780498203/photo_joe_philippines.jpg.jpg",
-    "jobTitle": "Marine Scientist, Content Creator & Writer",
+    "jobTitle": "Marine Scientist, Conservation Storyteller & Writer",
     "description": "First Class Conservation Biologist, PADI Rescue Diver, surf instructor, poet and content creator. Films underwater, on Atlantic surf breaks and in the Amazon rainforest.",
     "email": "mailto:heyjoekerven@gmail.com",
     "sameAs": [
@@ -410,7 +410,8 @@ input, select, textarea { font-family: var(--font-sans); }
 
 /* ===== WORK WITH ME ===== */
 .work { background: var(--cream-dark); padding: 7rem 4rem; }
-.work__header { max-width: 600px; margin-bottom: 4rem; }
+.work__header { max-width: 640px; margin-bottom: 4rem; }
+.work__intro { font-family: var(--font-serif); font-style: italic; font-size: 1.2rem; line-height: 1.6; color: var(--charcoal-mid); margin-top: 1.25rem; }
 .work__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--sand-light); }
 .work-card { background: var(--cream); overflow: hidden; transition: var(--transition); }
 .work-card:hover { background: var(--cream-dark); }
@@ -658,10 +659,10 @@ input, select, textarea { font-family: var(--font-sans); }
     <div class="nav__logo">Joe Kerven</div>
     <ul class="nav__links">
       <li><a href="#about">About</a></li>
-      <li><a href="ugc.html">Content</a></li>
-      <li><a href="writing.html">Writing</a></li>
+      <li><a href="services.html">Services</a></li>
       <li><a href="#journal">Journal</a></li>
-      <li><a href="#work">Work With Me</a></li>
+      <li><a href="writing.html">Writing</a></li>
+      <li><a href="ugc.html">Brand Work</a></li>
       <li><a href="#contact" class="nav__cta">Get In Touch</a></li>
     </ul>
     <button class="nav__burger" id="burger" aria-label="Menu">
@@ -674,10 +675,10 @@ input, select, textarea { font-family: var(--font-sans); }
     <button class="mobile-menu__close" id="menuClose">✕</button>
     <ul>
       <li><a href="#about" class="mobile-link">About</a></li>
-      <li><a href="ugc.html" class="mobile-link">Content</a></li>
-      <li><a href="#writing" class="mobile-link">Writing</a></li>
+      <li><a href="services.html" class="mobile-link">Services</a></li>
       <li><a href="#journal" class="mobile-link">Journal</a></li>
-      <li><a href="#work" class="mobile-link">Work With Me</a></li>
+      <li><a href="writing.html" class="mobile-link">Writing</a></li>
+      <li><a href="ugc.html" class="mobile-link">Brand Work</a></li>
       <li><a href="#contact" class="mobile-link">Get In Touch</a></li>
     </ul>
   </div>
@@ -711,7 +712,7 @@ input, select, textarea { font-family: var(--font-sans); }
       <p class="hero__identity">Marine Scientist · Conservation Storyteller · Writer</p>
       <div class="hero__ctas">
         <a href="#about" class="btn btn--light">My Story</a>
-        <a href="#work" class="btn btn--outline-light">Work With Me</a>
+        <a href="services.html" class="btn btn--outline-light">Work With Me</a>
       </div>
     </div>
     <div class="hero__scroll-hint">
@@ -779,8 +780,8 @@ input, select, textarea { font-family: var(--font-sans); }
   <!-- CONTENT / UGC -->
   <section class="content-section" id="content">
     <div class="content-section__header">
-      <p class="section-eyebrow">Content Creation & Storytelling</p>
-      <h2 class="section-title">Scroll-stopping content<br/><em>shot where the wild actually is</em></h2>
+      <p class="section-eyebrow">Stories From The Field</p>
+      <h2 class="section-title">Stories from the field,<br/><em>shot where the wild actually is</em></h2>
       <p class="content-section__sub">I have worked in some remarkable places. Oceans, rainforests, mountains. That changes how you view the world. It leaves you raw and open and unafraid to speak the truth.</p>
     </div>
     <div class="ugc-grid">
@@ -840,94 +841,7 @@ input, select, textarea { font-family: var(--font-sans); }
     </div>
     <div class="content-section__cta">
       <a href="https://www.tiktok.com/@joe_kerven" target="_blank" class="btn btn--dark">Watch More on TikTok →</a>
-      <a href="#work" class="btn btn--sage">Commission Content →</a>
-    </div>
-  </section>
-
-  <!-- UGC DEDICATED SECTION -->
-  <section class="ugc-section" id="ugc">
-    <div class="ugc-section__inner">
-      <div class="ugc-section__header">
-        <div class="ugc-section__title-col">
-          <p class="section-eyebrow">Content Creation & Storytelling</p>
-          <h2 class="section-title">Content that performs<br/><em>because it's genuinely<br/>lived</em></h2>
-        </div>
-        <div class="ugc-section__desc">
-          <p>My content isn't built in a studio. I film underwater with sharks, in the Amazon rainforest, on Atlantic surf breaks, and on mountain slopes.</p>
-          <br/>
-          <p>I'm a <strong>PADI Rescue Diver</strong>, a <strong>qualified surf instructor</strong>, and a <strong>First Class Conservation Biologist</strong>. When I feature your outdoor or lifestyle brand, it's not acting. It's a Tuesday.</p>
-          <br/>
-          <p>Brands pay me to create short-form video content they can run as paid ads or post organically. I handle everything: concept, filming, editing, delivery.</p>
-        </div>
-      </div>
-
-      <div class="ugc-what">
-        <div class="ugc-what__item">
-          <span class="ugc-what__num">01</span>
-          <h4>Underwater & Ocean Content</h4>
-          <p>Snorkelling, diving, surf lifestyle. Authentic ocean environments most creators can't access. Perfect for water sports, dive gear, surf brands, and ocean conservation organisations.</p>
-        </div>
-        <div class="ugc-what__item">
-          <span class="ugc-what__num">02</span>
-          <h4>Adventure Travel & Nature</h4>
-          <p>I always seem to end up in pretty crazy situations, and I always seem to be filming them</p>
-        </div>
-        <div class="ugc-what__item">
-          <span class="ugc-what__num">03</span>
-          <h4>Hook-Driven Ad Creative</h4>
-          <p>Short-form content built to stop the scroll. I understand what performs because I live and breathe the experience.</p>
-        </div>
-      </div>
-
-      <div class="ugc-brands">
-        <p>Brands I've worked with</p>
-        <div class="ugc-brands__list" style="margin-bottom:2.5rem;">
-          <span class="ugc-brand--worked">Red Equipment</span>
-          <span class="ugc-brand--worked">Craghoppers</span>
-          <span class="ugc-brand--worked">TrueStart Coffee</span>
-          <span class="ugc-brand--worked">Surf Trip</span>
-        </div>
-
-        <p>Selected work</p>
-        <div class="ugc-brands__list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-bottom:2.5rem;">
-          <div class="copy-card">
-            <span class="copy-tag">Craghoppers × Peru</span>
-            <h4>Wildlife field content</h4>
-            <p><strong>Platform:</strong> Instagram + TikTok<br/><strong>My role:</strong> concept · filming · on-camera · editing · delivery<br/><strong>Made:</strong> short-form video + photography of their field gear at a wildlife rescue centre in the Amazon<br/><strong>Result:</strong> reposted by @craghoppers, grew engagement, and they came back to commission a second collaboration.</p>
-          </div>
-          <div class="copy-card">
-            <span class="copy-tag">Red Equipment</span>
-            <h4>Product content that sells</h4>
-            <p><strong>Platform:</strong> Instagram + TikTok<br/><strong>My role:</strong> concept · filming · editing<br/><strong>Made:</strong> short-form content featuring best-selling products in real beach & ocean settings<br/><strong>Result:</strong> drove traffic to their store and converted. Two sales immediately.</p>
-          </div>
-          <div class="copy-card">
-            <span class="copy-tag">TrueStart Coffee</span>
-            <h4>Launch campaign</h4>
-            <p><strong>Platform:</strong> Instagram + TikTok<br/><strong>My role:</strong> campaign concept · filming · editing<br/><strong>Made:</strong> a creator campaign launching their new coffee line "in the wild", with a review and highlight<br/><strong>Result:</strong> drove traffic and supported the product launch.</p>
-          </div>
-          <div class="copy-card">
-            <span class="copy-tag">Surf Trip · Ambassador</span>
-            <h4>Brand ambassador</h4>
-            <p><strong>Platform:</strong> Instagram + TikTok<br/><strong>My role:</strong> ambassador: new-product showcases + lifestyle footage<br/><strong>Result:</strong> 20+ affiliate sales across their product range.</p>
-          </div>
-        </div>
-        <p>Ideal brand fit</p>
-        <div class="ugc-brands__list">
-          <span>Surf & Water Sports</span>
-          <span>Dive & Snorkel Gear</span>
-          <span>Outdoor & Adventure</span>
-          <span>Conservation Orgs</span>
-          <span>Tourism Boards</span>
-          <span>Travel Brands</span>
-          <span>Sustainable Lifestyle</span>
-          <span>GoPro & Camera Gear</span>
-          <span>Wetsuit & Surf Apparel</span>
-        </div>
-      </div>
-
-      <div style="margin-top:3rem;">
-        <a href="#contact" onclick="selectService('Content Creation & Storytelling')" class="btn btn--sage">Commission Content →</a>
-      </div>
+      <a href="ugc.html" class="btn btn--sage">See Brand Work →</a>
     </div>
   </section>
 
@@ -955,12 +869,6 @@ input, select, textarea { font-family: var(--font-sans); }
           </div>
           <div class="tab-content" id="tab-copy">
             <div class="copy-samples">
-              <div class="copy-card">
-                <span class="copy-tag">Conservation journalism</span>
-                <h4>684 Fins, One Lab, and a Species Running Out of Time</h4>
-                <p>Two-thirds of traded shark species are heading for extinction, and it starts with a label that says almost nothing. Shark-fin DNA barcoding and the gaps in CITES.</p>
-                <a href="https://joekerven.substack.com/p/684-fins-one-lab-and-a-species-running" target="_blank" rel="noopener" class="writing-link">Read on Substack →</a>
-              </div>
               <div class="copy-card">
                 <span class="copy-tag">Science storytelling</span>
                 <h4>Deep Sea Drama: Octopus Combat Tactics</h4>
@@ -1046,58 +954,58 @@ input, select, textarea { font-family: var(--font-sans); }
   <section class="work" id="work">
     <div class="work__header">
       <p class="section-eyebrow">Work With Me</p>
-      <h2 class="section-title">Three ways to<br/><em>work together</em></h2>
+      <h2 class="section-title">Let's tell a story<br/><em>worth telling</em></h2>
+      <p class="work__intro">I help conservation organisations, research projects and ocean-positive startups turn complex science and important work into stories people actually care about.</p>
     </div>
     <div class="work__cards">
       <div class="work-card">
-        <div class="work-card__img"><img src="photo_stives.jpg" alt="Content creation" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+        <div class="work-card__img"><img src="https://res.cloudinary.com/daw9qytcn/image/upload/f_auto,q_auto,w_1000/v1780498205/photo_roys_peak.jpg.jpg" alt="Joe Kerven on a mountain ridge" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
         <div class="work-card__content">
           <span class="work-card__num">01</span>
-          <h3>Content Creation & Storytelling</h3>
-          <p>Short-form video content shot where most creators aren't. Underwater with sharks, in the Amazon, on Atlantic surf breaks. If your brand belongs outside, I can put it there.</p>
+          <h3>Conservation Storytelling Partnerships</h3>
+          <p>Ongoing storytelling support for conservation projects, research organisations and environmental startups. Usually a monthly partnership, shaped around what you need.</p>
           <ul>
-            <li>Underwater & ocean filming</li>
-            <li>Adventure travel integrations</li>
-            <li>Hook-driven TikTok & Reels</li>
-            <li>Product placement that fits</li>
-            <li>Available globally whilst travelling</li>
-          </ul>
-          <p class="work-card__cred">Filmed by a PADI certified scientific diver & First-Class Conservation Biology & Ecology graduate</p>
-          <a href="#contact" onclick="selectService('Content Creation & Storytelling')" class="btn btn--sage">Enquire →</a>
-        </div>
-      </div>
-      <div class="work-card">
-        <div class="work-card__img"><img src="https://res.cloudinary.com/daw9qytcn/image/upload/f_auto,q_auto,w_1000/v1780498205/photo_roys_peak.jpg.jpg" alt="Writing" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
-        <div class="work-card__content">
-          <span class="work-card__num">02</span>
-          <h3>Copywriting & Brand Writing</h3>
-          <p>I write from the field, not about it. 3am wake ups. Minus 40 temperatures. Reefs dying in my hands, sharks cut free from netting. The science is right because I did the work, and the writing lands because I was there.</p>
-          <ul>
-            <li>Website & landing page copy</li>
-            <li>Email sequences</li>
-            <li>Social media captions</li>
-            <li>Blog & long-form content</li>
-            <li>Brand voice development</li>
+            <li>Storytelling strategy & editorial planning</li>
+            <li>Articles & science communication</li>
+            <li>Interviews & project features</li>
+            <li>Social media storytelling</li>
+            <li>Short-form videos & scripts</li>
           </ul>
           <p class="work-card__cred">Written by a First Class BSc graduate, surf instructor & ocean professional</p>
-          <a href="#contact" onclick="selectService('Copywriting')" class="btn btn--sage">Enquire →</a>
+          <a href="services.html#partnerships" class="btn btn--sage">Find Out More →</a>
         </div>
       </div>
       <div class="work-card">
-        <div class="work-card__img"><img src="photo_dolomites.jpg" alt="Brand partnerships" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+        <div class="work-card__img"><img src="photo_stives.jpg" alt="Joe Kerven filming on the coast at St Ives" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+        <div class="work-card__content">
+          <span class="work-card__num">02</span>
+          <h3>Field Storytelling & Documentary</h3>
+          <p>I travel to your project, meet the people doing the work and bring audiences into their world. Every trip is scoped and quoted individually.</p>
+          <ul>
+            <li>Presenter-led documentary-style films</li>
+            <li>Interviews & conservation project films</li>
+            <li>On-location photography & short-form content</li>
+            <li>Written field stories</li>
+            <li>A full set of content from one trip</li>
+          </ul>
+          <p class="work-card__cred">Filmed by a PADI certified scientific diver & First-Class Conservation Biology & Ecology graduate</p>
+          <a href="services.html#field" class="btn btn--sage">Find Out More →</a>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-card__img"><img src="photo_dolomites.jpg" alt="Brand collaborations" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
         <div class="work-card__content">
           <span class="work-card__num">03</span>
-          <h3>Brand Partnerships</h3>
+          <h3>Brand Collaborations</h3>
           <p>Long-term work with brands that live in the same world I do. Ocean conservation, outdoor adventure, sustainable travel, surf culture. If that sounds like you, let's talk.</p>
           <ul>
             <li>Ambassador partnerships</li>
             <li>Campaign creation</li>
-            <li>Conservation & ocean brands</li>
-            <li>Tourism boards & travel brands</li>
+            <li>Underwater & ocean filming</li>
             <li>Surf, dive & outdoor gear</li>
           </ul>
           <p class="work-card__cred">CSIA Level 1 Ski Instructor · 6+ countries lived & worked · conservation researcher</p>
-          <a href="#contact" onclick="selectService('Brand Partnership')" class="btn btn--sage">Enquire →</a>
+          <a href="ugc.html" class="btn btn--sage">See Brand Work →</a>
         </div>
       </div>
     </div>
@@ -1109,7 +1017,7 @@ input, select, textarea { font-family: var(--font-sans); }
       <p class="section-eyebrow">Get In Touch</p>
       <div class="contact-service-badge" id="serviceBadge"></div>
       <h2 class="section-title">Let's make<br/><em>something worth<br/>talking about</em></h2>
-      <p class="contact__body">Whether you're a brand looking for content, a person who wants to talk about the ocean, or you just want to say hello, my inbox is open.</p>
+      <p class="contact__body">Whether you're a conservation organisation with a story to tell, a brand looking for content, or you just want to talk about the ocean, my inbox is open.</p>
       <div class="contact__details">
         <a href="mailto:heyjoekerven@gmail.com" class="contact__email">heyjoekerven@gmail.com</a>
         <div class="contact__socials">
@@ -1127,15 +1035,16 @@ input, select, textarea { font-family: var(--font-sans); }
         </div>
         <div class="form-group">
           <label>Email</label>
-          <input type="email" name="email" placeholder="jane@brand.com" required />
+          <input type="email" name="email" placeholder="jane@organisation.org" required />
         </div>
         <div class="form-group">
           <label>What are you reaching out about?</label>
           <select name="enquiry_type">
             <option value="">Select one</option>
-            <option>Content Creation & Storytelling</option>
-            <option>Copywriting</option>
-            <option>Brand Partnership</option>
+            <option>Storytelling Partnership</option>
+            <option>Field Storytelling & Documentary</option>
+            <option>Brand Collaboration</option>
+            <option>Writing</option>
             <option>Just saying hello</option>
             <option>Something else</option>
           </select>
@@ -1158,10 +1067,10 @@ input, select, textarea { font-family: var(--font-sans); }
       </div>
       <div class="footer__links">
         <a href="#about">About</a>
-        <a href="#content">Content</a>
-        <a href="#writing">Writing</a>
+        <a href="services.html">Services</a>
         <a href="#journal">Journal</a>
-        <a href="#work">Work With Me</a>
+        <a href="writing.html">Writing</a>
+        <a href="ugc.html">Brand Work</a>
         <a href="#contact">Contact</a>
       </div>
       <div class="footer__socials">
@@ -1256,6 +1165,12 @@ function selectService(service) {
     badge.classList.add('visible');
   }
 }
+
+// Pre-select enquiry type when arriving from another page (?service=...)
+(function () {
+  const svc = new URLSearchParams(window.location.search).get('service');
+  if (svc) selectService(svc);
+})();
 
 // ===== SCROLL REVEAL =====
 const observer = new IntersectionObserver((entries) => {
